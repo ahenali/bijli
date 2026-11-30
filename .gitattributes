@@ -1,0 +1,3 @@
+# Keep text files LF on every platform so Prettier/ESLint stay quiet on Windows
+# checkouts. Git still detects binary assets automatically.
+* text=auto eol=lf

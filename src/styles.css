@@ -392,6 +392,13 @@
   }
 }
 
+/* Tailwind v4 emits `rounded-full` as a 3.4e38px radius. Android WebViews can
+   rasterise that enormous value with stair-stepped edges. A finite 9999px
+   radius gives the same pill shape but stays smooth on the phone. */
+.rounded-full {
+  border-radius: 9999px;
+}
+
 /* Fallback for WebViews without the View Transitions API. Only the big painted
    surfaces fade: the old `*` rule forced a transition on every node in the tree,
    which is what made the theme switch stutter on a phone. */
