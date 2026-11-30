@@ -86,7 +86,3 @@ The debug APK is generated at `android/app/build/outputs/apk/debug/app-debug.apk
 - [Manrope](https://fonts.google.com/specimen/Manrope) by Mikhail Sharanda / The Manrope Project Authors, licensed under the SIL Open Font License 1.1. See `public/fonts/OFL.txt`.
 - Electricity bill data is fetched from public PITC/CCMS endpoints when requested by the user.
 - Open-source dependencies are listed in `package.json`.
-
-## Project context
-
-Bijli was created as a submission for [Pak Pixels](https://pakpixels.pk/), a beginner-friendly hackathon for students in Pakistan.
