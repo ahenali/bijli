@@ -1,0 +1,998 @@
+﻿
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-16" />
+    <meta name="keywords" content="iescobill, mepcobill, pescobill, hescobill, sepcobill, qescobill, gepcobill, fescobill, tescobill" />
+    <meta name="description" content="Consumer electricity bills" />
+
+    <title>FESCO ONLINE BILL</title>
+
+    <noscript>
+        <h3>You must have JavaScript enabled in order to use this order form. Please enable JavaScript and then reload this page in order to continue. 
+        </h3>
+        <meta http-equiv="refresh" content="0;" url="/maintenance.aspx" />
+    </noscript>
+
+    <link href="/styles/bill-fonts/fonts.css" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&amp;family=Roboto:wght@400;500;700;900&amp;display=swap" rel="stylesheet" />
+    <link href="/styles/gbill-design.css?v=20260811e" rel="stylesheet" type="text/css" />
+    <link href="/styles/gbill-design-app.css?v=20260811e" rel="stylesheet" type="text/css" />
+    <link href="/styles/img-zoom/multizoom.css" rel="stylesheet" type="text/css" />
+
+    <style>
+        /* Header disco wordmark â€” inline to avoid cache/override issues */
+        .bill-header .header-brand-mark--split {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            line-height: 1;
+        }
+
+        .bill-header .header-brand-mark--split .header-brand-text {
+            font-family: 'Roboto', Arial, sans-serif !important;
+            font-size: 37px !important;
+            font-weight: 400 !important;
+            line-height: 0.9 !important;
+            letter-spacing: -1px !important;
+        }
+
+        .bill-header .header-brand-mark--split .header-brand-emblem {
+            width: 34px !important;
+            height: 34px !important;
+            max-width: 34px !important;
+            max-height: 34px !important;
+            object-fit: contain !important;
+            flex-shrink: 0;
+            margin-left: 2px;
+        }
+
+        .bill-header .header-brand-mark--logo-only .header-brand-logo {
+            width: auto;
+            max-width: 120px;
+            height: 38px;
+            object-fit: contain;
+            display: block;
+        }
+    </style>
+
+    <style>
+        #normal_bill_qrcode[title],
+        #det_bill_qrcode[title] 
+        {
+            pointer-events: none;
+        }
+    </style>
+
+    
+    <style>
+        body.gbn-print-root {
+            font-size: 9pt;
+            margin: 0;
+        }
+
+        .certificate-container {
+            background: #ffffff;
+            color: #000000;
+            border: 3px double #000000;
+            border-radius: 0;
+            box-shadow: none;
+            padding: 16px 18px 18px;
+            max-width: 794px;
+            margin: 14px auto;
+            font-size: 10pt !important;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        .certificate-container h1 {
+            margin: 0 0 4px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            color: #000000;
+            text-transform: uppercase;
+        }
+
+        .certificate-container h2 {
+            margin: 0;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #000000;
+            text-transform: uppercase;
+        }
+
+        .certificate-container .info-table,
+        .certificate-container .bills-table,
+        .certificate-container .issued-by-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            margin-bottom: 12px;
+            background: #ffffff;
+        }
+
+        .certificate-container .info-table td:first-child,
+        .certificate-container .issued-by-table td:first-child {
+            width: 180pt;
+            font-weight: 700;
+            color: #000000;
+            background: #f0f0f0;
+        }
+
+        .certificate-container .info-table td,
+        .certificate-container .issued-by-table td {
+            padding: 7px 9px;
+            border: 2px solid #000000;
+            font-size: 10pt !important;
+            vertical-align: top;
+            color: #000000;
+        }
+
+        .certificate-container .bills-table th,
+        .certificate-container .bills-table td {
+            padding: 7px 9px;
+            border: 2px solid #000000;
+            text-align: center;
+            font-size: 10pt !important;
+            color: #000000;
+        }
+
+        .certificate-container .bills-table th {
+            background: #000000;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .certificate-container .bills-table td:nth-child(2),
+        .certificate-container .bills-table td:nth-child(3),
+        .certificate-container .bills-table td:nth-child(4),
+        .certificate-container .bills-table td:nth-child(5) {
+            text-align: right;
+        }
+
+        .certificate-container .bills-table tbody tr:last-child td {
+            background: #e6e6e6;
+            font-weight: 700;
+            color: #000000;
+        }
+
+        .certificate-container p {
+            margin: 8px 0;
+            font-size: 10pt !important;
+            line-height: 1.5;
+            color: #000000;
+        }
+
+        .certificate-container .footer-text {
+            margin-top: 14px;
+            font-size: 10pt;
+            line-height: 1.55;
+            text-align: justify;
+            color: #000000;
+        }
+
+        .certificate-container .note {
+            margin-top: 14px;
+            font-size: 9pt;
+            text-align: center;
+            font-style: italic;
+            color: #000000;
+            border-top: 2px solid #000000;
+            padding-top: 8px;
+        }
+
+        .text-align-left {
+            text-align: left;
+        }
+
+        .certificate-container b,
+        .certificate-container strong {
+            display: inline-block;
+            margin-top: 6px;
+            color: #000000;
+            letter-spacing: 0.3px;
+        }
+
+        .certificate-container .noprint select,
+        .certificate-container .noprint .aspNetDisabled {
+            min-width: 130px;
+            border: 2px solid #000000;
+            border-radius: 0;
+            padding: 3px 6px;
+            font-size: 10pt;
+            background: #ffffff;
+            color: #000000;
+        }
+
+        .tax-cert-empty {
+            max-width: 640px;
+            margin: 28px auto;
+            padding: 36px 32px 32px;
+            text-align: center;
+            background: #ffffff;
+            color: #000000;
+            border: 3px double #000000;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        .tax-cert-empty__icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 16px;
+            border: 2px solid #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tax-cert-empty__icon svg {
+            width: 30px;
+            height: 30px;
+        }
+
+        .tax-cert-empty__title {
+            margin: 0 0 10px;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: #000000;
+        }
+
+        .tax-cert-empty__text {
+            margin: 0 auto;
+            max-width: 480px;
+            font-size: 11pt;
+            line-height: 1.55;
+            color: #000000;
+        }
+
+        .bill-payment-logo {
+            position: absolute;
+            top: 30px;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: 50%;
+            opacity: 1;
+            pointer-events: none;
+        }
+    </style>
+
+    
+
+    
+    <style>
+        @media print {
+            body {
+                margin: 0;
+                padding: 0;
+            }
+        }
+    </style>
+
+    
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 40%;
+            max-height: 70%;
+            overflow-y: auto;
+            border-radius: 5px;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+            .close:hover,
+            .close:focus {
+                color: black;
+                text-decoration: none;
+                cursor: pointer;
+            }
+    </style>
+
+    <script src="/js/JsBarcode.all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+</head>
+<body class="gbn-print-root">
+    <span id="lblSnapError" style="color:Red;"></span>
+    <div id="loader-container">
+        <div class="bill-loader" role="status" aria-live="polite" aria-label="Loading bill">
+            <div class="bill-loader__icon" aria-hidden="true"></div>
+            <div class="bill-loader__title">Loading your bill</div>
+            <div id="loading-bar" class="bill-loader__bar">
+                <div id="progress"></div>
+            </div>
+            <div class="bill-loader__meta">
+                <div id="loading-text">Preparing documentâ€¦</div>
+                <div id="loading-percent">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="gbn-app-shell">
+        <div class="tabs noprint">
+            <div class="tabs__list">
+                <div class="tab active" onclick="showTab(0)">Bill</div>
+                <div class="tab" onclick="showTab(1)">Tax Certificate</div>
+                
+            </div>
+            
+            <div class="tabs__actions">
+                <button type="button" class="gbn-print-btn gbn-print-btn--icon" onclick="window.print()" aria-label="Print" title="Print">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 9V2h12v7"></path>
+                        <path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"></path>
+                        <path d="M6 14h12v8H6z"></path>
+                    </svg>
+                </button>
+            </div>
+            
+        </div>
+
+        
+        <div class="tab-content active">
+
+        
+
+        <div class="bill-canvas-viewport canvas-viewport" id="viewport-1" data-bill-index="1">
+            <div class="a4-container maincontent" id="maincontent-1">
+
+                <header class="bill-header">
+                    <div class="header-left">
+                        <div class="header-brand-mark header-brand-mark--split">
+                            
+                            <span class="header-brand-text brand-green" style="font-family: 'Roboto', Arial, sans-serif; font-size: 37px; font-weight: 400; line-height: 0.9; letter-spacing: -1px;">FESC</span>
+                            <img class="header-brand-emblem" src="/images/companies/fesco/logo.png" alt="FESCO" width="34" height="34" style="width: 34px; height: 34px; max-width: 34px; max-height: 34px; object-fit: contain;" />
+                            
+                        </div>
+                        <div class="ellipsis-protect" style="font-size: 8px; font-weight: bold; margin-top: 2px;">FESCO GST NO: 24-00-2716-001-19</div>
+                        <div class="ellipsis-protect" style="font-size: 8px; color: #475569; line-height: 1;"><a href="http://www.fesco.com.pk" style="color: inherit; text-decoration: none;">www.fesco.com.pk</a></div>
+                        <div class="text-danger ellipsis-protect" style="font-weight: 800; font-size: 9px; margin-top: 1px;">Say No To Corruption</div>
+                        
+                    </div>
+                    <div class="header-center">
+                        <h1 class="brand-green ellipsis-protect" style="font-size: 13px; font-weight: 800; letter-spacing: -0.3px; margin: 0;">FAISALABAD ELECTRIC SUPPLY COMPANY</h1>
+                        <h2 class="ellipsis-protect" style="font-size: 9px; font-weight: 700; color: #475569; margin: 0;">YOUR BETTER SERVICE â€“ OUR PRIDE</h2>
+                        <h3 class="brand-blue ellipsis-protect" style="font-size: 11px; font-weight: 800; margin: 1px 0 0 0;">ELECTRICITY CONSUMER BILL</h3>
+                    </div>
+                    <div class="header-right">
+                        
+                        <div class="header-qr-urdu-row">
+                            <textarea id="header_qr_text_1" class="gbn-is-hidden" readonly>00020101021128760032608DD982BC841E97E065BAD4F794CD680108ALFHPKKA0224PK65ALFH40110010105300635204001353035865405106055802PK5921FESCO RAAST P2M CL AC6010FAISALABAD625401141113181107251005220011309696541126031226070621216163047237</textarea>
+                            <button type="button" class="header-qr-trigger" title="Tap to enlarge for scanning">
+                                <span class="header-qr-host" id="header_bill_qrcode_1"></span>
+                            </button>
+                            <div class="header-urdu-text">
+                                
+                                <div class="ur-lbl header-payment-urdu">Ø¨Ø°Ø±ÛŒØ¹Û <strong>QR</strong> Ú©ÙˆÚˆ Ø¨Ù„ Ú©ÛŒ Ø§Ø¯Ø§Ø¦ÛŒÚ¯ÛŒÛ”Ø¢Ø³Ø§Ù†ÛŒ<br />Ø§ÙˆØ± Ø³ÛÙˆÙ„Øª Ú©Û’ Ø³Ø§ØªÚ¾!</div>
+                                
+                            </div>
+                        </div>
+                        
+                    </div>
+                </header>
+
+                <main class="main-dashboard-grid">
+                    <section class="inner-stack">
+
+                        <div class="component-card consumer-detail-card--gbn">
+                            <div class="card-header">â˜° CONSUMER DETAIL</div>
+                            <div class="grid-4col">
+                                <div class="grid-col-cell">
+                                    <div class="label-row"><span class="en-lbl">REFERENCE NO</span><span class="ur-lbl">Ø­ÙˆØ§Ù„Û Ù†Ù…Ø¨Ø±</span></div>
+                                    <div class="val-space val-space--ref-no">11 13181 1072510</div>
+                                    <div class="label-row"><span class="en-lbl">CONSUMER ID</span><span class="ur-lbl">Ú©Ù†Ø²ÛŒÙˆÙ…Ø± Ù†Ù…Ø¨Ø±</span></div>
+                                    <div class="val-space">1130969654</div>
+                                    <div class="label-row">
+                                        <span class="en-lbl">NAME & ADDRESS</span>
+                                        <span class="ur-lbl">Ù†Ø§Ù… Ùˆ Ù¾ØªÛ</span>
+                                    </div>
+                                    <div class="val-space val-space--address">
+                                        <span>SAMPLE CONSUMER, HOUSE 1 SAMPLE STREET FSD</span>
+                                        
+                                    </div>
+                                </div>
+                                <div class="grid-col-cell border-divider-left">
+                                    <div class="label-row"><span class="en-lbl">TRANSFORMER</span><span class="ur-lbl">Ù¹Ø±Ø§Ù†Ø³ÙØ§Ø±Ù…Ø±</span></div>
+                                    <div class="val-space">Street No 09 Tariqabad Near Mid City</div>
+                                    <div class="label-row"><span class="en-lbl">FEEDER</span><span class="ur-lbl">ÙÛŒÚˆØ±</span></div>
+                                    <div class="val-space">123612 Tariqabad</div>
+                                    <div class="label-row"><span class="en-lbl">SUB DIVISION</span><span class="ur-lbl">Ø³Ø¨ ÚˆÙˆÛŒÚ˜Ù†</span></div>
+                                    <div class="val-space">Tariq Abad</div>
+                                </div>
+                                <div class="grid-col-cell border-divider-left">
+                                    <div class="label-row"><span class="en-lbl">CATEGORY</span><span class="ur-lbl">Ù‚Ø³Ù…</span></div>
+                                    <div class="val-space">Unprotected</div>
+                                    <div class="label-row"><span class="en-lbl">STATUS</span><span class="ur-lbl">Ø­Ø§Ù„Øª Ù…ÛŒÙ¹Ø±</span></div>
+                                    <div class="val-space"></div>
+                                    <div class="label-row"><span class="en-lbl">TARIFF CATEGORY</span><span class="ur-lbl">Ù¹ÛŒØ±Ù Ù‚Ø³Ù…</span></div>
+                                    <div class="val-space">Domestic</div>
+                                </div>
+                                <div class="grid-col-cell border-divider-left">
+                                    <div class="label-row"><span class="en-lbl">SAN LOAD</span><span class="ur-lbl">Ù„ÙˆÚˆ</span></div>
+                                    <div class="val-space">3</div>
+                                    <div class="label-row"><span class="en-lbl">CURR MDI</span><span class="ur-lbl">Ø§ÛŒÙ… ÚˆÛŒ Ø¢Ø¦ÛŒ</span></div>
+                                    <div class="val-space"></div>
+                                    <div class="label-row"><span class="en-lbl">TARIFF</span><span class="ur-lbl">Ù¹ÛŒØ±Ù</span></div>
+                                    <div class="val-space">A-1A(01)</div>
+                                </div>
+                            </div>
+                            
+                            <div class="consumer-detail-extra">
+                                <div class="consumer-extra-grid">
+                                
+                                <div class="grid-col-cell">
+                                    <div class="consumer-extra-line">
+                                        <span class="en-lbl consumer-extra-tag">CONNECTION DATE</span>
+                                        <span class="consumer-extra-text">24-Jul-01</span>
+                                    </div>
+                                </div>
+                                
+                                
+                                </div>
+                            </div>
+                            
+                        </div>
+
+                        <div class="component-card meter-info-card--gbn">
+                            <div class="card-header">â³ METER INFO</div>
+                            <div class="meter-info-grid">
+                                <div class="meter-info-cell">
+                                    <div class="label-row"><span class="en-lbl">METER NO</span><span class="ur-lbl">Ù…ÛŒÙ¹Ø± Ù†Ù…Ø¨Ø±</span></div>
+                                    <div class="val-space">S-P  200564<br></div>
+                                </div>
+                                <div class="meter-info-cell">
+                                    <div class="label-row"><span class="en-lbl">MF</span><span class="ur-lbl">Ø¬Ø²Ùˆ Ø¶Ø±Ø¨</span></div>
+                                    <div class="val-space">1<br></div>
+                                </div>
+                                <div class="meter-info-cell">
+                                    <div class="label-row"><span class="en-lbl">PREVIOUS READING</span><span class="ur-lbl">Ø³Ø§Ø¨Ù‚Û Ø±ÛŒÚˆÙ†Ú¯</span></div>
+                                    <div class="val-space">75434<br></div>
+                                </div>
+                                <div class="meter-info-cell">
+                                    <div class="label-row"><span class="en-lbl">PRESENT READING</span><span class="ur-lbl">Ù…ÙˆØ¬ÙˆØ¯Û Ø±ÛŒÚˆÙ†Ú¯</span></div>
+                                    <div class="val-space">75531<br></div>
+                                </div>
+                                <div class="meter-info-cell">
+                                    <div class="label-row"><span class="en-lbl">UNITS</span><span class="ur-lbl">ÛŒÙˆÙ†Ù¹</span></div>
+                                    <div class="val-space">97<br></div>
+                                </div>
+                            </div>
+                            
+                            <table class="roshni-banner-table" cellspacing="0" cellpadding="0" role="presentation">
+                                
+                            </table>
+                        </div>
+
+                        <div class="component-card charges-breakdown-card">
+                            <div class="card-header">BILL CHARGES BREAKDOWN <span class="charges-breakdown-rs">(RS.)</span></div>
+                            <div class="charges-breakdown-grid">
+                                <div class="charges-breakdown-col charges-breakdown-col--left">
+                                    <div class="charges-bd-row">
+                                        <div class="charges-bd-label">
+                                            <span class="charges-bd-en">Total Electricity Charges</span>
+                                            <span class="charges-bd-ur">Ú©Ù„ Ú†Ø§Ø±Ø¬Ø²</span>
+                                        </div>
+                                        <span class="charges-bd-val">4092</span>
+                                    </div>
+                                    <div class="charges-bd-row">
+                                        <div class="charges-bd-label">
+                                            <span class="charges-bd-en">Subsidies</span>
+                                            <span class="charges-bd-ur">Ø±Ø¹Ø§ÛŒØª</span>
+                                        </div>
+                                        <span class="charges-bd-val">726</span>
+                                    </div>
+                                    <div class="charges-bd-row">
+                                        <div class="charges-bd-label">
+                                            <span class="charges-bd-en">Net Electricity Charges</span>
+                                            <span class="charges-bd-pct">83.92 %</span>
+                                            <span class="charges-bd-ur">Ù†ÛŒÙ¹ Ú†Ø§Ø±Ø¬Ø²</span>
+                                        </div>
+                                        <span class="charges-bd-val">3366</span>
+                                    </div>
+                                    <div class="charges-bd-row">
+                                        <div class="charges-bd-label">
+                                            <span class="charges-bd-en">Taxes</span>
+                                            <span class="charges-bd-pct">16.08 %</span>
+                                            <span class="charges-bd-ur">Ú©Ù„ Ù¹ÛŒÚ©Ø³</span>
+                                        </div>
+                                        <span class="charges-bd-val">645</span>
+                                    </div>
+                                    <div class="charges-bd-row charges-bd-row--current">
+                                        <div class="charges-bd-label">
+                                            <span class="charges-bd-en">Current Bill</span>
+                                            <span class="charges-bd-ur">Ù…ÙˆØ¬ÙˆØ¯Û Ø¨Ù„</span>
+                                        </div>
+                                        <span class="charges-bd-val">4011</span>
+                                    </div>
+                                    
+                                </div>
+                                <div class="charges-breakdown-col charges-breakdown-col--right">
+                                    <div class="charges-bd-row">
+                                        <div class="charges-bd-label">
+                                            <span class="charges-bd-en charges-bd-en--strong">Arrears</span>
+                                            <span class="charges-bd-ur">Ø¨Ù‚Ø§ÛŒØ§Ø¬Ø§Øª</span>
+                                        </div>
+                                        <span class="charges-bd-val">6263/1</span>
+                                    </div>
+                                    <div class="charges-bd-row">
+                                        <div class="charges-bd-label">
+                                            <span class="charges-bd-en charges-bd-en--strong">Installment</span>
+                                            <span class="charges-bd-ur">Ù‚Ø³Ø·</span>
+                                        </div>
+                                        <span class="charges-bd-val">0</span>
+                                    </div>
+                                    <div class="charges-bd-row">
+                                        <div class="charges-bd-label">
+                                            <span class="charges-bd-en charges-bd-en--strong">Adjustments</span>
+                                            <span class="charges-bd-ur">Ø§ÛŒÚˆØ¬Ø³Ù¹Ù…Ù†Ù¹</span>
+                                        </div>
+                                        <span class="charges-bd-val charges-bd-val--strong">0</span>
+                                    </div>
+                                    <div class="charges-bd-row">
+                                        <div class="charges-bd-label">
+                                            <span class="charges-bd-en charges-bd-en--strong">W.E Credit</span>
+                                        </div>
+                                        <span class="charges-bd-val charges-bd-val--strong">0</span>
+                                    </div>
+                                    <div class="charges-bd-row">
+                                        <div class="charges-bd-label">
+                                            <span class="charges-bd-en charges-bd-en--strong">Lock Open Credit</span>
+                                        </div>
+                                        <span class="charges-bd-val charges-bd-val--strong">0</span>
+                                    </div>
+                                    <div class="charges-bd-row" >
+                                        <div class="charges-bd-label">
+                                            <span class="charges-bd-en charges-bd-en--strong">Total FPA</span>
+                                        </div>
+                                        <span class="charges-bd-val charges-bd-val--strong">331</span>
+                                    </div>
+                                    
+                                    
+                                </div>
+                                <div class="charges-bd-row charges-bd-row--spacer" aria-hidden="true">
+                                    
+                                </div>
+                                <div class="charges-bd-row charges-bd-row--spacer charges-bd-row--spacer-alt" aria-hidden="true"></div>
+                                <div class="charges-bd-row charges-bd-row--grand">
+                                    <div class="charges-bd-label">
+                                        <span class="charges-bd-en">Grand Total</span>
+                                        <span class="charges-bd-ur">Ú©Ù„ ÙˆØ§Ø¬Ø¨Ø§Øª</span>
+                                    </div>
+                                    <span class="charges-bd-val">10605</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                        <div class="ibn-bill-messages ibn-bill-messages--mdi">
+                            
+                            <div class="ibn-bill-messages__section ibn-bill-messages__section--primary">
+                                
+                                <div class="ibn-bill-messages__cell ibn-bill-messages__cell--fpa">
+                                    <div class="ibn-bill-messages__fpa-body" dir="rtl" lang="ur">Ø¢Ù¾Ú©Û’ Ø§Ø³ Ø¨Ù„ Ù…ÛŒÚº Ø³ØªÙ…Ø¨Ø± 26 Ú©Û’ ØµØ±Ù Ø´Ø¯Û ÛŒÙˆÙ†Ù¹Ø³<strong>117</strong> Ú©Û’ Ø§ÛŒÙ†Ø¯Ú¾Ù† Ú©ÛŒ Ù‚ÛŒÙ…Øª<strong>(FPA)</strong> Ú©Û’ <strong>331</strong> Ø±ÙˆÙ¾Û’ Ø¨Ú¾ÛŒ Ø´Ø§Ù…Ù„ ÛÛŒÚº</div>
+                                    
+                                </div>
+                                
+                                <div class="ibn-bill-messages__subsidy-block">
+                                    <div class="ibn-bill-messages__subsidy-text">
+                                        Ø¢Ù¾ Ú©Û’ Ù…ÙˆØ¬ÙˆØ¯Û Ø¨Ø¬Ù„ÛŒ Ú©Û’ Ø¨Ù„ <strong>4,737</strong> Ø±ÙˆÙ¾Û’ Ù…ÛŒÚº Ø­Ú©ÙˆÙ…ØªÙ Ù¾Ø§Ú©Ø³ØªØ§Ù† Ú©ÛŒ Ø¬Ø§Ù†Ø¨ Ø³Û’
+                                        <strong>726</strong> Ø±ÙˆÙ¾Û’ Ú©ÛŒ Ø³Ø¨Ø³ÚˆÛŒ Ø´Ø§Ù…Ù„ ÛÛ’Û”
+                                        
+                                        Ø§Ø³ Ø³Ø¨Ø³ÚˆÛŒ Ú©ÛŒ Ù…Ø¬ÙˆØ²Û Ø§ÛÙ„ÛŒØª Ú©ÛŒ ØªØµØ¯ÛŒÙ‚ Ú©Û’ Ù„ÛŒÛ’ QR Ú©ÙˆÚˆ Ø§Ø³Ú©ÛŒÙ† Ú©Ø±ÛŒÚº Ø§ÙˆØ± Ø±Ø¬Ø³Ù¹Ø±ÛŒØ´Ù† Ú©Ø±ÙˆØ§Ø¦ÛŒÚºÛ”
+                                        Ø¨ØµÙˆØ±ØªÙ Ø¯ÛŒÚ¯Ø± Ø¢Ù¾ Ú©ÛŒ Ø³Ø¨Ø³ÚˆÛŒ Ù…Ø¹Ø·Ù„ ÛÙˆ Ø³Ú©ØªÛŒ ÛÛ’Û”
+                                        
+                                    </div>
+                                    <div class="ibn-bill-messages__subsidy-qr">
+                                        <textarea id="subsidy_qr_text_1" class="gbn-is-hidden" readonly>https://css.pitc.com.pk/check-eligibility?refno=11131811072510</textarea>
+                                        <button type="button" class="subsidy-qr-trigger" title="Tap to enlarge">
+                                            <span class="subsidy-qr-host" id="subsidy_qr_1"></span>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                            
+                        </div>
+                        
+
+                        <div class="component-card">
+                            <div style="display: flex; justify-content: space-between; align-items: center; background-color: #0c2356; color: #ffffff; padding: 4px 10px 3px;">
+                                <span style="font-weight: 800; font-size: 13px;">BILL HISTORY</span>
+                                <span style="font-size: 8px; text-align: right; line-height: 1.1;">FESCO<br />Consumer</span>
+                            </div>
+                            <div class="history-data-wrapper">
+                                <div class="history-block-grid">
+                                    <div class="history-header-row">
+                                        <div class="history-header-cell">MONTH</div><div class="history-header-cell">STATUS</div><div class="history-header-cell">UNITS</div><div class="history-header-cell">BILL (RS.)</div><div class="history-header-cell">PAYMENT (RS.)</div>
+                                    </div>
+                                    <div class="history-row"><div class="history-cell">Nov25</div><div class="history-cell"><span class="history-status-pill"></span></div><div class="history-cell">179</div><div class="history-cell">6548</div><div class="history-cell">6548</div></div>
+                                    <div class="history-row"><div class="history-cell">Dec25</div><div class="history-cell"><span class="history-status-pill"></span></div><div class="history-cell">126</div><div class="history-cell">4610</div><div class="history-cell">4610</div></div>
+                                    <div class="history-row"><div class="history-cell">Jan26</div><div class="history-cell"><span class="history-status-pill"></span></div><div class="history-cell">122</div><div class="history-cell">4537</div><div class="history-cell">4537</div></div>
+                                    <div class="history-row"><div class="history-cell">Feb26</div><div class="history-cell"><span class="history-status-pill"></span></div><div class="history-cell">121</div><div class="history-cell">4844</div><div class="history-cell">4844</div></div>
+                                    <div class="history-row"><div class="history-cell">Mar26</div><div class="history-cell"><span class="history-status-pill"></span></div><div class="history-cell">138</div><div class="history-cell">6660</div><div class="history-cell">6660</div></div>
+                                    <div class="history-row"><div class="history-cell">Apr26</div><div class="history-cell"><span class="history-status-pill"></span></div><div class="history-cell">144</div><div class="history-cell">6865</div><div class="history-cell">6865</div></div>
+                                </div>
+                                <div class="history-block-grid history-center-divider">
+                                    <div class="history-header-row">
+                                        <div class="history-header-cell">MONTH</div><div class="history-header-cell">STATUS</div><div class="history-header-cell">UNITS</div><div class="history-header-cell">BILL (RS.)</div><div class="history-header-cell">PAYMENT (RS.)</div>
+                                    </div>
+                                    <div class="history-row"><div class="history-cell">May26</div><div class="history-cell"><span class="history-status-pill"></span></div><div class="history-cell">214</div><div class="history-cell">10626</div><div class="history-cell">10626</div></div>
+                                    <div class="history-row"><div class="history-cell">Jun26</div><div class="history-cell"><span class="history-status-pill"></span></div><div class="history-cell">193</div><div class="history-cell">8523</div><div class="history-cell">8872</div></div>
+                                    <div class="history-row"><div class="history-cell">Jul26</div><div class="history-cell"><span class="history-status-pill"></span></div><div class="history-cell">135</div><div class="history-cell">6016</div><div class="history-cell">6016</div></div>
+                                    <div class="history-row"><div class="history-cell">Aug26</div><div class="history-cell"><span class="history-status-pill"></span></div><div class="history-cell">120</div><div class="history-cell">5562</div><div class="history-cell">5562</div></div>
+                                    <div class="history-row"><div class="history-cell">Sep26</div><div class="history-cell"><span class="history-status-pill"></span></div><div class="history-cell">117</div><div class="history-cell">5772</div><div class="history-cell">5772</div></div>
+                                    <div class="history-row"><div class="history-cell">Oct26</div><div class="history-cell"><span class="history-status-pill"></span></div><div class="history-cell">117</div><div class="history-cell">5791</div><div class="history-cell">0</div></div>
+                                </div>
+                            </div>
+                            <div class="history-footer-banner">
+                                <div class="history-footer-cell">
+                                    <div class="label-row"><span class="en-lbl">Deferred Amount</span><span class="ur-lbl">Ù…Ø¤Ø®Ø± Ø´Ø¯Û Ø±Ù‚Ù…</span></div>
+                                    <div style="font-size: 8px; font-weight: 700; margin-left: 8px;"></div>
+                                </div>
+                                <div class="history-footer-cell" style="border-left: 1px solid #cbd5e1;">
+                                    <div class="label-row"><span class="en-lbl">Outstanding Install.</span><span class="ur-lbl">Ø¨Ù‚Ø§ÛŒØ§ Ø§Ù‚Ø³Ø§Ø·</span></div>
+                                    <div style="font-size: 8px; font-weight: 700; margin-left: 8px;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </section>
+
+                    <section class="inner-stack right-sidebar--gbn">
+                        <div class="right-panel-box">
+                            <div class="right-section-cell">
+                                <div class="right-panel-label-row">
+                                    <span class="right-panel-en">BILL MONTH</span>
+                                    <span class="ur-lbl">Ù…ÛÛŒÙ†Û Ø¨Ù„</span>
+                                </div>
+                                <div class="right-main-val">NOV 26</div>
+                            </div>
+                            <div class="right-grid-2col">
+                                <div class="right-grid-cell">
+                                    <span class="right-panel-en right-panel-en--block">READING DATE</span>
+                                    <span class="ur-lbl right-panel-ur--block">ØªØ§Ø±ÛŒØ® Ø±ÛŒÚˆÙ†Ú¯</span>
+                                    <span class="right-panel-date-val">15 NOV 26</span>
+                                </div>
+                                <div class="right-grid-cell">
+                                    <span class="right-panel-en right-panel-en--block">ISSUE DATE</span>
+                                    <span class="ur-lbl right-panel-ur--block">ØªØ§Ø±ÛŒØ® Ø§Ø¬Ø±Ø§Ø¡</span>
+                                    <span class="right-panel-date-val">17 NOV 26</span>
+                                </div>
+                            </div>
+                            <div class="right-section-cell right-section-cell--due">
+                                <div class="right-panel-label-row">
+                                    <span class="right-panel-en right-panel-en--due">&#9888; DUE DATE</span>
+                                    <span class="ur-lbl">Ù…Ù‚Ø±Ø±Û ØªØ§Ø±ÛŒØ®</span>
+                                </div>
+                                <div class="right-main-val right-main-val--due">03 DEC 26</div>
+                            </div>
+                        </div>
+
+                        <div class="payable-card">
+                            
+                            <div class="payable-card-copy">
+                                <span class="payable-card-title">PAYABLE WITHIN</span>
+                                <span class="payable-card-title">DUE DATE</span>
+                                <span class="ur-lbl payable-card-urdu">Ù…Ù‚Ø±Ø±Û ØªØ§Ø±ÛŒØ® ØªÚ© ÙˆØ§Ø¬Ø¨ Ø§Ù„Ø§Ø¯Ø§</span>
+                            </div>
+                            <div class="payable-card-amount">
+                                10605
+                            </div>
+                            
+                        </div>
+
+                        <div class="lp-surcharge-card">
+                            <div class="lp-surcharge-grid">
+                                <div class="lp-surcharge-label-col">
+                                    <div class="lp-surcharge-label-block">
+                                        <span class="lp-surcharge-line">L.P</span>
+                                        <span class="lp-surcharge-line">SURCHARGE</span>
+                                        <span class="ur-lbl lp-surcharge-urdu">ØªØ§Ø®ÛŒØ± Ø§Ø¯Ø§Ø¦ÛŒÚ¯ÛŒ Ø³Ø±Ú†Ø§Ø±Ø¬</span>
+                                    </div>
+                                    <div class="lp-surcharge-label-divider"></div>
+                                    <div class="lp-surcharge-label-block">
+                                        <span class="lp-surcharge-line">PAYABLE</span>
+                                        <span class="lp-surcharge-line">AFTER DUE</span>
+                                        <span class="lp-surcharge-line">DATE</span>
+                                        <span class="ur-lbl lp-surcharge-urdu">Ù…Ù‚Ø±Ø±Û ØªØ§Ø±ÛŒØ® Ú©Û’ Ø¨Ø¹Ø¯ ÙˆØ§Ø¬Ø¨ Ø§Ù„Ø§Ø¯Ø§</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="lp-surcharge-data-col">
+                                    <div class="lp-surcharge-top-val">169</div>
+                                    <div class="lp-surcharge-bottom-block">
+                                        <div class="lp-surcharge-period">Till 07-DEC-26</div>
+                                        <div class="lp-surcharge-bottom-val">10,774</div>
+                                    </div>
+                                </div>
+                                <div class="lp-surcharge-data-col">
+                                    <div class="lp-surcharge-top-val">337</div>
+                                    <div class="lp-surcharge-bottom-block">
+                                        <div class="lp-surcharge-period">After 07-DEC-26</div>
+                                        <div class="lp-surcharge-bottom-val">10,942</div>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+
+                        
+                        <div class="component-card qr-charges-card qr-charges-card--gbn">
+                            <textarea id="charges_qr_text_1" class="gbn-is-hidden" readonly>----- CONSUMER DETAILS -----
+REF NO: 11131811072510
+DIVISION NAME:SHIEKUPURA ROAD
+SUBDIVISION NAME:TARIQ ABAD
+CONSUMER ID: 1130969654
+OLD REF: 11131241072510
+NTN NO: 00000000000
+STRN NO: 0000000000000
+AC: 0
+CONN DATE: 24-07-2001
+SAN LOAD: 3
+----- ENERGY DETAILS = 3365.37 -----
+UNITS: 97
+VARIABLE CHRG: 2176.68
+FIXED CHRG: 825
+METER RENT: 0
+SERVICE RENT: 0
+F.C. SUR: 313.31
+QTA: 50.38
+----- TAXES = 645.41 -----
+ED: 33.41
+TV FEE: 0
+GST: 612
+ITAX: 0
+-----  FPA DETAILS = 331.12 -----
+FPA_ENERGY :276.97
+IT: 0
+ED: 4.15
+STAX: 0
+FTAX: 0
+ETAX: 0
+GST: 50
+----- BILL CALC -----
+ 22.4400 X 97
+
+275 X 3</textarea>
+                            <div class="qr-charges-qr-row">
+                                <button type="button" class="qr-charges-trigger" title="Tap to enlarge for scanning">
+                                    <span class="qr-charges-host" id="charges_qrcode_1"></span>
+                                </button>
+                                <div class="qr-charges-tap-hint qr-charges-tap-hint--vertical noprint">Tap QR to enlarge for scanning</div>
+                            </div>
+                            <div class="ur-lbl qr-charges-urdu">Ú†Ø§Ø±Ø¬Ø² Ú©ÛŒ ØªÙØµÛŒÙ„ Ø¯ÛŒÚ©Ú¾Ù†Û’ Ú©Û’ Ù„ÛŒÛ’ QR Ú©ÙˆÚˆ Ø§Ø³Ú©ÛŒÙ† Ú©Ø±ÛŒÚº</div>
+                        </div>
+                        
+                        <div class="component-card meter-snaps-card">
+                            <div class="meter-snaps-grid meter-snaps-grid--loading"
+                                 data-meter-snaps
+                                 data-ref-no="11131811072510"
+                                 data-bill-month="01-Nov-26"
+                                 data-company-code="13"
+                                 data-circle="13100"
+                                 data-division="13180"
+                                 data-batch="11"
+                                 data-bill-ym="202611"
+                                 data-meter-count="1"
+                                 data-ami-msg=""
+                                 data-snaps-base="http://snaps.pitc.com.pk/"></div>
+                            <div class="meter-snaps-error" hidden></div>
+                        </div>
+                        
+
+                    </section>
+                </main>
+
+                <footer class="perforated-slip">
+                    <div class="slip-branding-grid">
+                        <div style="position: relative; min-height: 105px;">
+                            <img class="disco-logo-slip" src="/images/companies/fesco/logo.png" alt="" width="56" height="56" style="position: absolute; top: 0; left: 0;" />
+                            <div class="bank-stamp-container">
+                                <div class="bank-stamp-circle">BANK STAMP</div>
+                            </div>
+                        </div>
+                        <div class="slip-title-area">
+                            <h4 class="brand-green">FAISALABAD ELECTRIC SUPPLY COMPANY</h4>
+                            <h4 class="brand-green">ELECTRICITY CONSUMER BILL</h4>
+                            <div class="slip-subtitle">YOUR BETTER SERVICE - OUR PRIDE</div>
+                            
+                            <div class="slip-urdu-line">ÙˆØ²ÛŒØ± Ø§Ø¹Ø¸Ù… Ø§Ù†Ø±Ø¬ÛŒ Ø§ÛŒÙÛŒØ´ÛŒÙ†Ù¹ ÙÛŒÙ† Ø±ÛŒÙ¾Ù„ÛŒØ³Ù…Ù†Ù¹ Ù¾Ø±ÙˆÚ¯Ø±Ø§Ù… Ú©Ø§ Ø¢ØºØ§Ø²</div>
+                            <div class="slip-url"><a href="https://efan.gov.pk/" target="_blank" rel="noopener noreferrer">https://efan.gov.pk/</a></div>
+                            
+                        </div>
+                        <div>
+                            <div class="barcode-placeholder" aria-label="Payment barcode">
+                                
+                                <svg id="normal_bill_barcode"></svg>
+                                
+                            </div>
+                            
+                            <div class="barcode-caption">NOV 26 - 11 13181 1072510 - 000010605 - 03 DEC 26 - 000010774 - 071226 - 6</div>
+                            
+                            <script>
+                            
+                            JsBarcode("#normal_bill_barcode", 'E1113181107251011260312260000106050000109420712260000107746E', { width: 1, height: 50, margin: 5, displayValue: false });
+                            
+                            </script>
+                            <div class="slip-id-box">
+                                <div class="slip-id-row">
+                                    <div class="id-label"><span>CONSUMER ID</span><span class="ur-lbl">Ú©Ù†Ø²ÛŒÙˆÙ…Ø± Ù†Ù…Ø¨Ø±</span></div>
+                                    <div class="slip-id-value">1130969654</div>
+                                </div>
+                                <div class="slip-id-row">
+                                    <div class="id-label"><span>REFERENCE NO</span><span class="ur-lbl">Ø­ÙˆØ§Ù„Û Ù†Ù…Ø¨Ø±</span></div>
+                                    <div class="slip-id-value"> 11 13181 1072510 </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+
+                    <div class="slip-matrix-grid">
+                        <div class="slip-matrix-cell">BILL MONTH <span class="ur-lbl">Ù…ÛÛŒÙ†Û Ø¨Ù„</span></div>
+                        <div class="slip-matrix-cell">DUE DATE <span class="ur-lbl">Ù…Ù‚Ø±Ø±Û ØªØ§Ø±ÛŒØ®</span></div>
+                        <div class="slip-matrix-cell slip-payable-within-title">PAYABLE WITHIN DUE DATE <span class="ur-lbl">Ù…Ù‚Ø±Ø±Û ØªØ§Ø±ÛŒØ® ØªÚ© ÙˆØ§Ø¬Ø¨ Ø§Ù„Ø§Ø¯Ø§</span></div>
+                        <div class="slip-matrix-value slip-main-amount">
+                            10605
+                        </div>
+                        <div class="slip-matrix-value">NOV 26</div>
+                        <div class="slip-matrix-value">03 DEC 26</div>
+                        <div class="slip-matrix-cell slip-payable-after-title">PAYABLE AFTER DUE DATE <span class="ur-lbl">Ù…Ù‚Ø±Ø±Û ØªØ§Ø±ÛŒØ® Ú©Û’ Ø¨Ø¹Ø¯ ÙˆØ§Ø¬Ø¨ Ø§Ù„Ø§Ø¯Ø§</span></div>
+                        
+                        <div class="slip-matrix-value slip-late-box">Till 07-DEC-26<br />10774</div>
+                        <div class="slip-matrix-value slip-late-box">After 07-DEC-26<br />10942</div>
+                        
+                    </div>
+                </footer>
+
+            </div>
+        </div>
+
+        
+    </div>
+    
+    <div class="tab-content">
+
+        
+        <div class="tax-cert-empty" role="status">
+            <div class="tax-cert-empty__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 3.5h7.2L19.5 9v11.5H7V3.5Z" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M14.2 3.5V9H19.5" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M9.5 13h7M9.5 16.2h5" stroke="#000" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h2 class="tax-cert-empty__title">Tax Certificate Not Found!</h2>
+            <p class="tax-cert-empty__text">Tax Certificate is available only for those consumers from whom Income Tax has been deducted in electricity bills</p>
+        </div>
+        
+
+    </div>
+
+    
+    
+
+    </div>
+
+    <script src="/js/bill-qr.js?v=20260630"></script>
+    <script src="/js/meter-snap-zoom.js?v=20260724"></script>
+    <script src="/js/meter-snaps-loader.js?v=20260702"></script>
+    <script src="/js/jquery-3.6.0.min.js"></script>
+    <script type="text/javascript" src="/js/implementation_zoomJs.js"></script>
+    <script type="text/javascript" src="/js/multizoom.js"></script>
+
+    
+    <script>
+        function showTab(index) {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach((tab, i) => {
+                tab.classList.toggle('active', i === index);
+                contents[i].classList.toggle('active', i === index);
+            });
+
+            var tariffFrame = document.getElementById('gbn-tariff-frame');
+            if (tariffFrame && index === 2 && !tariffFrame.getAttribute('src')) {
+                tariffFrame.setAttribute('src', tariffFrame.getAttribute('data-src'));
+            }
+        }
+        
+    </script>
+
+    <script>
+        function showLoadingBar() {
+            const progressBar = document.getElementById('progress');
+            const loaderContainer = document.getElementById('loader-container');
+            const percentLabel = document.getElementById('loading-percent');
+            const duration = Math.floor(Math.random() * (5000 - 3000 + 1)) + 3000;
+            const startTime = performance.now();
+
+            function animate(time) {
+                const elapsed = time - startTime;
+                const progress = Math.min((elapsed / duration) * 100, 100);
+                progressBar.style.width = `${progress}%`;
+                if (percentLabel) {
+                    percentLabel.textContent = Math.round(progress) + '%';
+                }
+
+                if (progress < 100) {
+                    requestAnimationFrame(animate);
+                } else {
+                    loaderContainer.classList.add('bill-loader--hide');
+                    setTimeout(function () {
+                        loaderContainer.style.display = 'none';
+                    }, 450);
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        window.onload = showLoadingBar;
+    </script>
+
+    <script>
+        function handleCanvasScaling() {
+            if (window.matchMedia('print').matches) {
+                return;
+            }
+
+            var billWidth = 794;
+            var billHeight = 1123;
+            var readabilityScale = 1.5;
+            var horizontalPadding = 48;
+            var availableWidth = Math.max(window.innerWidth - horizontalPadding, billWidth * 0.5);
+            var scale = Math.min(readabilityScale, availableWidth / billWidth);
+            var tabHorizontalPad = 26;
+            var shellWidth = Math.ceil(billWidth * scale + tabHorizontalPad);
+            var shell = document.querySelector('.gbn-app-shell');
+
+            if (shell) {
+                shell.style.maxWidth = shellWidth + 'px';
+            }
+
+            document.querySelectorAll('.bill-canvas-viewport').forEach(function (viewport) {
+                viewport.style.width = billWidth + 'px';
+                viewport.style.transform = 'scale(' + scale + ')';
+                viewport.style.transformOrigin = 'top center';
+                viewport.style.marginBottom = (billHeight * (scale - 1)) + 'px';
+            });
+        }
+
+        window.addEventListener('resize', handleCanvasScaling);
+        window.addEventListener('DOMContentLoaded', function () {
+            handleCanvasScaling();
+        });
+    </script>
+
+</body>
+</html>
