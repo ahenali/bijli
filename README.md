@@ -81,9 +81,3 @@ The debug APK is generated at `android/app/build/outputs/apk/debug/app-debug.apk
 
 - AI coding tools were used during development for coding assistance, debugging and refactoring. Product decisions, testing, and final changes were reviewed by the team.
 - The Bijli brand artwork (wordmark/logo, icon, and splash artwork) was hand-drawn by the team. Third-party fonts and open-source libraries are credited separately.
-
-## Credits
-
-- [Manrope](https://fonts.google.com/specimen/Manrope) by Mikhail Sharanda / The Manrope Project Authors, licensed under the SIL Open Font License 1.1. See `public/fonts/OFL.txt`.
-- Electricity bill data is fetched from public PITC/CCMS endpoints when requested by the user.
-- Open-source dependencies are listed in `package.json`.
