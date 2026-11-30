@@ -1,0 +1,232 @@
+{
+  "success": true,
+  "cached": false,
+  "fetched_at": "2026-11-25T15:09:44.292037+00:00",
+  "bills": [
+    {
+      "reference_number": "11131811072510",
+      "consumer_id": "1130969654",
+      "name": "SAMPLE CONSUMER",
+      "address": "HOUSE 1 SAMPLE STREET FSD",
+      "name_and_address": "SAMPLE CONSUMER, HOUSE 1 SAMPLE STREET FSD",
+      "division": {
+        "name": "SHIEKUPURA ROAD",
+        "code": "13180"
+      },
+      "sub_division": "TARIQ ABAD",
+      "transformer": "SAMPLE TRANSFORMER",
+      "feeder": "000000 Sample",
+      "category": "Unprotected",
+      "meter_status": "",
+      "tariff": {
+        "category": "Domestic",
+        "code": "A-1A(01)",
+        "sanctioned_load_kw": 3
+      },
+      "connection_date": "24-07-2001",
+      "current_mdi": null,
+      "meter": {
+        "number": "S-P 200564",
+        "multiplying_factor": 1,
+        "previous_reading": 75434,
+        "present_reading": 75531,
+        "units_consumed": 97,
+        "billed_units": 97
+      },
+      "charges_breakdown": {
+        "Total Electricity Charges": {
+          "amount": 4092,
+          "amount_text": "4092"
+        },
+        "Subsidies": {
+          "amount": 726,
+          "amount_text": "726"
+        },
+        "Net Electricity Charges": {
+          "amount": 3366,
+          "amount_text": "3366",
+          "percentage": "83.92 %"
+        },
+        "Taxes": {
+          "amount": 645,
+          "amount_text": "645",
+          "percentage": "16.08 %"
+        },
+        "Current Bill": {
+          "amount": 4011,
+          "amount_text": "4011"
+        },
+        "Arrears": {
+          "amount": null,
+          "amount_text": "6263/1"
+        },
+        "Installment": {
+          "amount": 0,
+          "amount_text": "0"
+        },
+        "Adjustments": {
+          "amount": 0,
+          "amount_text": "0"
+        },
+        "W.E Credit": {
+          "amount": 0,
+          "amount_text": "0"
+        },
+        "Lock Open Credit": {
+          "amount": 0,
+          "amount_text": "0"
+        },
+        "Total FPA": {
+          "amount": 331,
+          "amount_text": "331"
+        },
+        "Grand Total": {
+          "amount": 10605,
+          "amount_text": "10605"
+        }
+      },
+      "charges_detail": {
+        "energy": {
+          "units": "97",
+          "variable_chrg": "2176.68",
+          "fixed_chrg": "825",
+          "meter_rent": "0",
+          "service_rent": "0",
+          "fc_sur": "313.31",
+          "qta": "50.38"
+        },
+        "taxes": {
+          "ed": "33.41",
+          "tv_fee": "0",
+          "gst": "612",
+          "itax": "0"
+        },
+        "fpa": {
+          "fpa_energy": "276.97",
+          "it": "0",
+          "ed": "4.15",
+          "stax": "0",
+          "ftax": "0",
+          "etax": "0",
+          "gst": "50"
+        },
+        "energy_total": 3365.37,
+        "taxes_total": 645.41,
+        "fpa_total": 331.12
+      },
+      "rate_calculation": ["22.4400 X 97", "275 X 3"],
+      "dates": {
+        "bill_month": "NOV 26",
+        "reading_date": "15 NOV 26",
+        "issue_date": "17 NOV 26",
+        "due_date": "03 DEC 26"
+      },
+      "payable": {
+        "within_due_date": {
+          "amount": 10605,
+          "amount_text": "10605"
+        },
+        "after_due_date": [
+          {
+            "period": "Till 07-DEC-26",
+            "amount": 10774,
+            "amount_text": "10,774",
+            "late_payment_surcharge": 169
+          },
+          {
+            "period": "After 07-DEC-26",
+            "amount": 10942,
+            "amount_text": "10,942",
+            "late_payment_surcharge": 337
+          }
+        ]
+      },
+      "bill_history": [
+        {
+          "month": "Nov25",
+          "status": null,
+          "units": 179,
+          "bill": 6548,
+          "payment": 6548
+        },
+        {
+          "month": "Dec25",
+          "status": null,
+          "units": 126,
+          "bill": 4610,
+          "payment": 4610
+        },
+        {
+          "month": "Jan26",
+          "status": null,
+          "units": 122,
+          "bill": 4537,
+          "payment": 4537
+        },
+        {
+          "month": "Feb26",
+          "status": null,
+          "units": 121,
+          "bill": 4844,
+          "payment": 4844
+        },
+        {
+          "month": "Mar26",
+          "status": null,
+          "units": 138,
+          "bill": 6660,
+          "payment": 6660
+        },
+        {
+          "month": "Apr26",
+          "status": null,
+          "units": 144,
+          "bill": 6865,
+          "payment": 6865
+        },
+        {
+          "month": "May26",
+          "status": null,
+          "units": 214,
+          "bill": 10626,
+          "payment": 10626
+        },
+        {
+          "month": "Jun26",
+          "status": null,
+          "units": 193,
+          "bill": 8523,
+          "payment": 8872
+        },
+        {
+          "month": "Jul26",
+          "status": null,
+          "units": 135,
+          "bill": 6016,
+          "payment": 6016
+        },
+        {
+          "month": "Aug26",
+          "status": null,
+          "units": 120,
+          "bill": 5562,
+          "payment": 5562
+        },
+        {
+          "month": "Sep26",
+          "status": null,
+          "units": 117,
+          "bill": 5772,
+          "payment": 5772
+        },
+        {
+          "month": "Oct26",
+          "status": null,
+          "units": 117,
+          "bill": 5791,
+          "payment": 0
+        }
+      ]
+    }
+  ]
+}

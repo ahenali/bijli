@@ -1,0 +1,456 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+/* Manrope is bundled in the APK, so the first paint never waits on a font CDN. */
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/manrope-latin-400-800.woff2") format("woff2");
+}
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 1.125rem;
+  /* Capacitor 8 injects --safe-area-inset-*; keep env() as a browser fallback. */
+  --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --background: oklch(1 0 0);
+  --foreground: oklch(0 0 0);
+  --card: oklch(0.97 0 0);
+  --card-foreground: oklch(0 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0 0 0);
+  --primary: oklch(0 0 0);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0 0 0);
+  --destructive: oklch(0 0 0);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0 0 0);
+  --chart-1: oklch(0 0 0);
+  --chart-2: oklch(0.4 0 0);
+  --chart-3: oklch(0.6 0 0);
+  --chart-4: oklch(0.8 0 0);
+  --chart-5: oklch(0.9 0 0);
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0 0 0);
+  --sidebar-primary: oklch(0 0 0);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0 0 0);
+}
+
+.dark {
+  --background: oklch(0 0 0);
+  --foreground: oklch(1 0 0);
+  --card: oklch(0.178 0 0);
+  --card-foreground: oklch(1 0 0);
+  --popover: oklch(0.178 0 0);
+  --popover-foreground: oklch(1 0 0);
+  --primary: oklch(1 0 0);
+  --primary-foreground: oklch(0 0 0);
+  --secondary: oklch(0.178 0 0);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.178 0 0);
+  --muted-foreground: oklch(0.637 0 0);
+  --accent: oklch(0.178 0 0);
+  --accent-foreground: oklch(1 0 0);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(1 0 0);
+  --sidebar: oklch(0 0 0);
+  --sidebar-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    -webkit-tap-highlight-color: transparent;
+  }
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "Manrope", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior: none;
+    overflow: hidden;
+  }
+  #root {
+    height: 100%;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-foreground);
+    outline-offset: 2px;
+  }
+  button,
+  .seg-btn,
+  .tab,
+  input[type="range"] {
+    touch-action: manipulation;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .app-shell {
+    @apply relative mx-auto flex h-dvh w-full max-w-[430px] flex-col bg-background;
+  }
+  @media (min-width: 640px) {
+    .app-shell {
+      @apply border-x border-border;
+    }
+  }
+  .app-header {
+    @apply grid min-h-[68px] shrink-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5;
+    padding-top: var(--safe-top);
+  }
+  .brand-lockup {
+    @apply flex min-w-0 h-11 items-center;
+  }
+  .brand-logo {
+    @apply block h-7 w-auto max-w-full object-contain;
+  }
+  .app-main {
+    @apply min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-8 pt-3;
+    /* Scrolling stays, the visible track does not — native WebView included. */
+    scrollbar-width: none;
+  }
+  .app-main::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero {
+    @apply rounded-[28px] bg-foreground px-6 py-6 text-background;
+  }
+  .hero-total {
+    @apply mt-1 text-[44px] leading-[1.1] font-extrabold tabular-nums break-words;
+  }
+
+  .section-title {
+    @apply mt-7 mb-2.5 text-[13px] font-semibold text-muted-foreground;
+  }
+  .note {
+    @apply mt-3 text-xs leading-relaxed text-muted-foreground;
+  }
+  .empty {
+    @apply px-4 py-12 text-center text-sm text-muted-foreground;
+  }
+
+  .field {
+    @apply block rounded-[18px] border-[1.5px] border-transparent bg-card px-3.5 py-3 transition-[border-color,transform] duration-200;
+  }
+  .field:focus-within {
+    @apply -translate-y-px border-foreground;
+  }
+  .field-error {
+    @apply border-foreground;
+  }
+  .field-readonly {
+    @apply bg-transparent border-border;
+  }
+  .field-label {
+    @apply block min-h-4 text-[11px] leading-4 font-semibold text-muted-foreground;
+  }
+  .field-input {
+    @apply w-full min-w-0 bg-transparent py-0.5 text-[22px] font-extrabold tabular-nums text-foreground outline-none;
+  }
+  .field-input[type="date"] {
+    @apply text-base;
+  }
+  .field-input:focus-visible {
+    outline: none;
+  }
+
+  .range {
+    @apply mt-4 h-11 w-full;
+    accent-color: var(--color-foreground);
+  }
+
+  .seg {
+    @apply flex rounded-[14px] bg-card p-1;
+  }
+  .seg-btn {
+    @apply relative flex min-h-11 flex-1 items-center justify-center rounded-[11px] text-[13px] font-bold transition-transform active:scale-[0.97];
+  }
+
+  /* The hero's proportional bar. flex-grow animates on the compositor-friendly
+     path (CSS) instead of a JS spring, so typing stays smooth. */
+  .seg-bar-part {
+    @apply block h-full basis-0 rounded-full bg-background;
+    transition: flex-grow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .check {
+    @apply mt-3 flex min-h-11 items-center gap-3 text-[13px] text-muted-foreground;
+  }
+  .check input {
+    @apply h-[18px] w-[18px];
+    accent-color: var(--color-foreground);
+  }
+
+  .row {
+    @apply flex justify-between gap-4 border-b border-border py-3 text-sm;
+  }
+  .row-strong span {
+    @apply font-semibold text-foreground;
+  }
+  .row-dim {
+    @apply opacity-45;
+  }
+
+  .slab {
+    @apply grid grid-cols-[72px_1fr_64px] items-center gap-3 py-2 text-xs tabular-nums text-muted-foreground;
+  }
+  .slab-current {
+    @apply font-extrabold text-foreground;
+  }
+  .slab-track {
+    @apply block h-1.5 overflow-hidden rounded-full bg-border;
+  }
+  .slab-track b {
+    @apply block h-full bg-foreground transition-[width] duration-500;
+  }
+
+  /* Soft filled discs instead of hairline rings: no muddy half-opacity
+     outline, and no CSS rule overriding the icon size set in JSX. */
+  .icon-btn {
+    @apply grid h-9 w-9 shrink-0 place-items-center rounded-full bg-foreground/[0.07] text-foreground transition-[transform,background-color] duration-150 active:scale-[0.94] disabled:opacity-30;
+  }
+  .icon-btn-ghost {
+    @apply grid h-9 w-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-[transform,background-color] duration-150 hover:bg-foreground/[0.05] active:scale-[0.94];
+  }
+  /* Visually smaller, but the invisible hit area stays finger-friendly. */
+  .theme-toggle {
+    @apply relative h-9 w-9 bg-foreground/[0.05];
+  }
+  .theme-toggle::after {
+    content: "";
+    @apply absolute -inset-1 rounded-full;
+  }
+
+  .btn-primary {
+    @apply mt-6 min-h-[52px] w-full rounded-[18px] bg-foreground text-[15px] font-extrabold text-background transition-[transform,opacity] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-35;
+  }
+  .btn-outline {
+    @apply mt-6 min-h-[52px] w-full rounded-[18px] border-[1.5px] border-foreground text-[15px] font-extrabold text-foreground transition-transform active:scale-[0.97];
+  }
+
+  .btn-ghost {
+    @apply mx-auto mt-2 flex min-h-11 items-center justify-center gap-1.5 rounded-full px-4 text-[13px] font-semibold text-muted-foreground transition-[transform,color] hover:text-foreground active:scale-[0.97];
+  }
+  .link-btn {
+    @apply inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-muted-foreground transition-[transform,color] hover:text-foreground active:scale-[0.96];
+  }
+
+  .toast-region {
+    @apply pointer-events-none absolute inset-x-0 z-40 flex justify-center px-4;
+    bottom: calc(var(--safe-bottom) + 84px);
+  }
+  .toast {
+    @apply pointer-events-auto flex w-full max-w-[380px] items-center gap-3 rounded-[16px] bg-foreground py-2 pl-4 pr-2 text-[13px] font-semibold text-background shadow-[0_8px_30px_-8px_rgb(0_0_0/0.45)];
+  }
+  .toast-action {
+    @apply min-h-10 shrink-0 rounded-full px-4 text-[13px] font-extrabold underline underline-offset-4 transition-transform active:scale-[0.96];
+  }
+
+  .chip {
+    @apply inline-flex min-h-11 items-center gap-1.5 rounded-full border border-foreground/25 bg-foreground/[0.03] px-4 text-[13px] font-semibold transition-[transform,background-color] active:scale-[0.97] active:bg-foreground/[0.08];
+  }
+
+  .appliance {
+    @apply grid grid-cols-[minmax(0,1fr)_64px_64px_44px] items-center gap-2 py-2;
+  }
+  .device-bar {
+    display: block;
+    height: 100%;
+    border-radius: 9999px;
+    background: var(--color-foreground);
+    transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .mini-input {
+    @apply h-11 w-full rounded-[10px] bg-card text-center text-sm font-bold tabular-nums text-foreground outline-none transition-shadow focus:ring-[1.5px] focus:ring-foreground;
+  }
+  .mini-input[data-invalid] {
+    @apply ring-[1.5px] ring-foreground;
+  }
+
+  .history-item {
+    @apply flex items-center justify-between gap-4 rounded-[18px] bg-card px-4 py-3.5;
+  }
+
+  .card {
+    @apply rounded-[18px] bg-card px-4 py-4;
+  }
+  .pill {
+    @apply inline-flex min-h-7 items-center gap-1.5 rounded-full border-[1.5px] border-current px-3 text-xs font-bold;
+  }
+  .pill-solid {
+    @apply border-transparent bg-background text-foreground;
+  }
+  .skeleton {
+    @apply rounded-[18px] bg-card;
+    animation: skeleton-pulse 1.4s ease-in-out infinite;
+  }
+  .indeterminate {
+    @apply relative h-1 overflow-hidden rounded-full bg-border;
+  }
+  .indeterminate::after {
+    content: "";
+    @apply absolute inset-y-0 w-2/5 rounded-full bg-foreground;
+    animation: indeterminate 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .tabbar {
+    @apply relative flex shrink-0 border-t border-border bg-background px-2 pt-1.5;
+    padding-bottom: calc(var(--safe-bottom) + 6px);
+  }
+  .tab {
+    @apply relative flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-muted-foreground transition-[color,transform] active:scale-[0.94];
+  }
+  .tab-on {
+    @apply font-extrabold text-foreground;
+  }
+  .tab-indicator {
+    @apply absolute -top-[7px] h-[2.5px] w-9 rounded-full bg-foreground;
+  }
+}
+
+/* Fallback for WebViews without the View Transitions API. Only the big painted
+   surfaces fade: the old `*` rule forced a transition on every node in the tree,
+   which is what made the theme switch stutter on a phone. */
+html.theme-transition body,
+html.theme-transition .app-shell,
+html.theme-transition .app-header,
+html.theme-transition .app-main,
+html.theme-transition .tabbar,
+html.theme-transition .card,
+html.theme-transition .hero,
+html.theme-transition .seg,
+html.theme-transition .field,
+html.theme-transition .row {
+  transition-property: background-color, border-color, color;
+  transition-duration: 220ms;
+  transition-timing-function: ease-out;
+}
+
+/* Full-screen provider bill copy: keep the header clear of the status bar. */
+.bill-copy-dialog > button[aria-label="Close"] {
+  top: calc(var(--safe-top) + 8px);
+}
+.bill-copy-header {
+  padding-top: calc(var(--safe-top) + 12px);
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+@keyframes indeterminate {
+  from {
+    left: -40%;
+  }
+  to {
+    left: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  html.theme-transition,
+  html.theme-transition * {
+    transition-duration: 0.01ms !important;
+  }
+  /* Infinite loops would strobe at 0.01ms, so loading indicators go static instead. */  .skeleton,
+  .indeterminate::after {
+    animation: none !important;
+  }
+  .indeterminate::after {
+    left: 0;
+  }
+}
