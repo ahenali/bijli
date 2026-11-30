@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">bijli.</string>
+    <string name="title_activity_main">bijli.</string>
+    <string name="package_name">com.bijli.app</string>
+    <string name="custom_url_scheme">com.bijli.app</string>
+</resources>
