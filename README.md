@@ -6,7 +6,6 @@ Bijli is an Android app for estimating and understanding electricity bills in Pa
   <img src="docs/demo.webp" alt="Bijli app demo: calculator, bill lookup, meter, devices, and history" width="240" /><br />
   <sub>Calculator, bill lookup, meter, devices, and history — entirely on the phone.</sub>
 </p>
-
 ## Features
 
 - **Bill calculator**: Estimate bills using slab-based or flat-rate mode, with support for FPA, GST, duty, fixed charges, surcharges, income tax, protected/non-protected options, and net-metering inputs.
