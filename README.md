@@ -79,7 +79,7 @@ The debug APK is generated at `android/app/build/outputs/apk/debug/app-debug.apk
 
 ## AI and assets
 
-- AI coding tools were used during development for coding assistance, debugging, refactoring, and documentation drafting. Product decisions, testing, and final changes were reviewed by the team.
+- AI coding tools were used during development for coding assistance, debugging and refactoring. Product decisions, testing, and final changes were reviewed by the team.
 - The Bijli brand artwork (wordmark/logo, icon, and splash artwork) was hand-drawn by the team. Third-party fonts and open-source libraries are credited separately.
 
 ## Credits
