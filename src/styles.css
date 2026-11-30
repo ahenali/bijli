@@ -238,9 +238,60 @@
     outline: none;
   }
 
+  /* A custom track/thumb instead of the native Android range control: the
+     default was thin, grey and pixelated next to the rest of the UI. */
   .range {
-    @apply mt-4 h-11 w-full;
-    accent-color: var(--color-foreground);
+    --range-pct: 0%;
+    @apply mt-4 h-11 w-full cursor-pointer bg-transparent;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 9999px;
+    background: linear-gradient(
+      to right,
+      var(--color-foreground) var(--range-pct),
+      var(--color-border) var(--range-pct)
+    );
+  }
+  .range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 26px;
+    height: 26px;
+    margin-top: -9px;
+    border: 3px solid var(--color-foreground);
+    border-radius: 9999px;
+    background: var(--color-background);
+    box-shadow: 0 2px 8px -2px rgb(0 0 0 / 0.35);
+    transition: transform 120ms ease;
+  }
+  .range:active::-webkit-slider-thumb {
+    transform: scale(1.08);
+  }
+  .range::-moz-range-track {
+    height: 8px;
+    border-radius: 9999px;
+    background: var(--color-border);
+  }
+  .range::-moz-range-progress {
+    height: 8px;
+    border-radius: 9999px;
+    background: var(--color-foreground);
+  }
+  .range::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--color-foreground);
+    border-radius: 9999px;
+    background: var(--color-background);
+    box-shadow: 0 2px 8px -2px rgb(0 0 0 / 0.35);
+  }
+  .range:focus-visible {
+    outline: 2px solid var(--color-foreground);
+    outline-offset: 2px;
+    border-radius: 9999px;
   }
 
   .seg {

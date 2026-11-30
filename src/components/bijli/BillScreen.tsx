@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Minus, Plus, RotateCcw } from "lucide-react";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { activeSlabs, slabIndex, slabPortion, type BillResult } from "@/lib/calc";
 import { LATE_FEE_PCT, SPLIT_MAX, SPLIT_MIN } from "@/lib/tariff";
 import { CountUp, Field, H2, Hero, Row, SegBar, Segmented, fmt, rs } from "./ui";
@@ -42,6 +42,10 @@ export function BillScreen({
   const slabs = activeSlabs(units, bill.consumer);
   const cur = slabIndex(units, slabs);
   const hasBalance = arrears !== 0;
+  const sliderUnits = Number.isFinite(units) ? Math.min(Math.max(units, 0), 1000) : 0;
+  const rangeStyle = {
+    "--range-pct": `${(sliderUnits / 1000) * 100}%`,
+  } as CSSProperties;
 
   return (
     <div>
@@ -182,10 +186,15 @@ export function BillScreen({
             max={1000}
             step={1}
             className="range"
+            style={rangeStyle}
             aria-label="Units used"
-            value={Math.min(units, 1000)}
+            value={sliderUnits}
             onChange={(e) => set("units")(e.target.value)}
           />
+          <div className="mt-1 flex justify-between px-1 text-[10px] font-semibold tabular-nums text-muted-foreground">
+            <span>0</span>
+            <span>1000 kWh</span>
+          </div>
         </>
       )}
 
