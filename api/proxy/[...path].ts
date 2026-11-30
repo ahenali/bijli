@@ -101,12 +101,12 @@ function rewriteLocation(value: string, provider: Provider): string {
 export default async function handler(request: Request): Promise<Response> {
   const url = new URL(request.url);
   const parts = url.pathname.split("/").filter(Boolean);
-  const provider = parts[2] ?? "";
+  const provider = parts[0] ?? "";
   if (!isProvider(provider)) {
     return new Response("Unknown provider", { status: 404 });
   }
 
-  const upstreamPath = parts.slice(3).join("/");
+  const upstreamPath = parts.slice(1).join("/");
   const target = new URL(`/${upstreamPath}`, HOSTS[provider]);
   target.search = url.search;
 

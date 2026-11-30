@@ -54,3 +54,5 @@ ios/App/Podfile.lock
 *.njsproj
 *.sln
 *.sw?
+
+.vercel
