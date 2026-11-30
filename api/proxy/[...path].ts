@@ -6,7 +6,6 @@
  * cookies, so Vercel forwards `/pitc/*` and `/ccms/*` to the real provider.
  * Cookie names are namespaced per provider so the two sessions cannot mix.
  */
-export const config = { runtime: "edge" };
 
 const HOSTS = {
   pitc: "https://bill.pitc.com.pk",
