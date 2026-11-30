@@ -46,9 +46,11 @@ const providerProxy: Record<string, ProxyOptions> = {
 export default defineConfig({
   plugins: [tailwindcss(), viteReact()],
   server: {
-    // The project folder also holds large .rar backups; Windows keeps them
-    // locked, and watching them crashes the dev server with EBUSY.
-    watch: { ignored: ["**/*.rar", "**/*.zip", "**/android/**", "**/dist/**"] },
+    // Windows can briefly lock large archives and GIFs while they are copied;
+    // watching them crashes the dev server with EBUSY.
+    watch: {
+      ignored: ["**/*.rar", "**/*.zip", "**/*.gif", "**/android/**", "**/dist/**"],
+    },
     proxy: providerProxy,
   },
   // `vite preview` serves the real production bundle; it needs the same proxy
