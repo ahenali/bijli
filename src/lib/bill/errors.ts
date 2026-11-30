@@ -3,13 +3,7 @@
 export type BillStage = "connecting" | "reading" | "loading-captcha" | "verifying";
 
 export type BillFetchErrorKind =
-  | "invalid"
-  | "notfound"
-  | "blocked"
-  | "upstream"
-  | "network"
-  | "timeout"
-  | "cancelled";
+  "invalid" | "notfound" | "blocked" | "upstream" | "network" | "timeout" | "cancelled";
 
 export class BillFetchError extends Error {
   kind: BillFetchErrorKind;

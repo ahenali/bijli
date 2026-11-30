@@ -256,7 +256,10 @@ export function parseBillPage(pageHtml: string): ParsedPage {
 
     bill.name = name;
     bill.address = address;
-    bill.division = { name: consumer["division_name"] ?? null, code: snapsMeta["division"] ?? null };
+    bill.division = {
+      name: consumer["division_name"] ?? null,
+      code: snapsMeta["division"] ?? null,
+    };
     bill.sub_division =
       (consumer["subdivision_name"] as string) || (lv["SUB DIVISION"] as string) || null;
     bill.transformer = (lv["TRANSFORMER"] as string) ?? null;

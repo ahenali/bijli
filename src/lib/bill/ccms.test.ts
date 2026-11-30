@@ -39,9 +39,7 @@ describe("CCMS reference lookup", () => {
     });
 
     expect(f).toHaveBeenCalledTimes(1);
-    expect(String(f.mock.calls[0]![0])).toBe(
-      `/ccms/api/details/bill?reference=${REFERENCE}`,
-    );
+    expect(String(f.mock.calls[0]![0])).toBe(`/ccms/api/details/bill?reference=${REFERENCE}`);
     expect(payload.queried_with).toEqual({ consumer_id: null, reference_no: REFERENCE });
 
     const view = normalizeBill(payload.bills[0]!, { company: "fesco" });
@@ -90,9 +88,7 @@ describe("CCMS reference lookup", () => {
     let call = 0;
     const f = stubFetch(() => {
       call += 1;
-      return call === 1
-        ? response('{"message":"Too Many Attempts."}', 429)
-        : response(fixture);
+      return call === 1 ? response('{"message":"Too Many Attempts."}', 429) : response(fixture);
     });
 
     const payload = await fetchCcmsBill({ reference: REFERENCE, company: "fesco" });
@@ -102,9 +98,9 @@ describe("CCMS reference lookup", () => {
 
   it("turns a rejected reference into an invalid error", async () => {
     stubFetch(() => response('{"message":"Unprocessable"}', 422));
-    await expect(
-      fetchCcmsBill({ reference: REFERENCE, company: "fesco" }),
-    ).rejects.toMatchObject({ kind: "invalid" } satisfies Partial<BillFetchError>);
+    await expect(fetchCcmsBill({ reference: REFERENCE, company: "fesco" })).rejects.toMatchObject({
+      kind: "invalid",
+    } satisfies Partial<BillFetchError>);
   });
 
   it("rejects anything that is not a 14-digit reference", async () => {

@@ -124,7 +124,7 @@ function Adds({ b }: { b: BillView }) {
   if (m.adjustments)
     lines.push({
       label: "Adjustment",
-      hint: "A correction applied by FESCO",
+      hint: "A correction applied by your electricity provider",
       value: Math.abs(m.adjustments),
       sign: m.adjustments < 0 ? "−" : "+",
     });
@@ -157,8 +157,8 @@ function Adds({ b }: { b: BillView }) {
       />
       {!b.reconciles && (
         <p className="note" data-testid="no-reconcile">
-          These lines don't quite add up to FESCO's total, so the bill may include something not
-          itemised here. The total above is FESCO's own figure.
+          These lines don't quite add up to the provider's total, so the bill may include something
+          not itemised here. The total above is the provider's own figure.
         </p>
       )}
     </div>
@@ -480,7 +480,7 @@ function Late({ b }: { b: BillView }) {
     <div data-testid="late">
       <H2>Paying late costs more</H2>
       <p className="note !mt-0 mb-1">
-        FESCO adds a late payment surcharge after the due date. It grows if you wait.
+        Late payments add a surcharge after the due date. It grows if you wait.
       </p>
       <Row label={`By ${shortDue(b)}`} value={rs(b.money.total)} />
       {b.late.map((l) => (

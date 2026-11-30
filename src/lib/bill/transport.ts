@@ -108,7 +108,9 @@ export async function httpRequest(
         url: response.url || url,
       };
       if (binary) result.base64 = String(response.data ?? "").replace(/\s+/g, "");
-      else result.text = typeof response.data === "string" ? response.data : JSON.stringify(response.data);
+      else
+        result.text =
+          typeof response.data === "string" ? response.data : JSON.stringify(response.data);
       return result;
     });
     return raceAbort(work, signal);

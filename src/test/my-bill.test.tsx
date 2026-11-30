@@ -43,12 +43,6 @@ vi.mock("@/lib/bill/provider", async () => {
   };
 });
 
-function mutateCcms(mutator: (doc: any) => void): string {
-  const parsed = JSON.parse(ccmsBill);
-  mutator(parsed);
-  return JSON.stringify(parsed);
-}
-
 const pending = (_u: string, init?: RequestInit) =>
   new Promise<Response>((_r, rej) =>
     init!.signal!.addEventListener("abort", () => rej(new DOMException("a", "AbortError"))),
@@ -164,7 +158,8 @@ describe("the explained bill", () => {
   });
 
   it("opens manual CAPTCHA dialog for official bill and shows bill after submit", async () => {
-    const html = '<!doctype html><html><body><div class="a4-container maincontent">OFFICIAL</div></body></html>';
+    const html =
+      '<!doctype html><html><body><div class="a4-container maincontent">OFFICIAL</div></body></html>';
     startPitcBillSessionMock.mockResolvedValue({
       captchaDataUrl: "data:image/png;base64,abc",
       refresh: vi.fn(async () => "data:image/png;base64,def"),

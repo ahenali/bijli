@@ -73,7 +73,7 @@ const COOKIE_ATTRIBUTES = new Set([
 
 function absorbCookies(jar: CookieJar, header: string | undefined): void {
   if (!header) return;
-  const pattern = /(?:^|[;,])\s*([A-Za-z0-9_.\-]+)=([^;,]*)/g;
+  const pattern = /(?:^|[;,])\s*([A-Za-z0-9_.-]+)=([^;,]*)/g;
   let match: RegExpExecArray | null;
   while ((match = pattern.exec(header))) {
     const name = match[1]!;

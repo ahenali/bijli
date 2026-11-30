@@ -9,15 +9,9 @@
  * Run: node scripts/make-splash.cjs && npx capacitor-assets generate --android
  */
 const path = require("node:path");
-const sharp = require(path.join(
-  __dirname,
-  "..",
-  "node_modules",
-  "@capacitor",
-  "assets",
-  "node_modules",
-  "sharp",
-));
+const sharp = require(
+  path.join(__dirname, "..", "node_modules", "@capacitor", "assets", "node_modules", "sharp"),
+);
 
 const SIZE = 2732;
 // 45% of the canvas width. @capacitor/assets fits the square source to the

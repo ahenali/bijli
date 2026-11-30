@@ -69,7 +69,10 @@ function arrayOfObjects(value: unknown): Json[] {
 const titleCase = (value: string) =>
   value
     .toLowerCase()
-    .replace(/(^|[\s,/(-])([a-z])/g, (_, prefix: string, letter: string) => prefix + letter.toUpperCase());
+    .replace(
+      /(^|[\s,/(-])([a-z])/g,
+      (_, prefix: string, letter: string) => prefix + letter.toUpperCase(),
+    );
 
 const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 
@@ -214,7 +217,8 @@ export function ccmsBillToRaw(
   ].filter(Boolean);
 
   const raw: RawBill = {
-    reference_number: digits(get(basic, "ckey")) || digits(get(basic, "refNo")) || digits(reference),
+    reference_number:
+      digits(get(basic, "ckey")) || digits(get(basic, "refNo")) || digits(reference),
     consumer_id: text(get(basic, "appNo")),
     name: text(get(basic, "consumerName")),
     address: addressParts.join(", "),
@@ -244,7 +248,10 @@ export function ccmsBillToRaw(
       "Current Bill": { amount: current, amount_text: text(get(basic, "currAmntDue")) },
       "Total FPA": { amount: fpa, amount_text: text(get(basic, "totalFpa")) },
       Arrears: { amount: arrears, amount_text: text(get(basic, "arrear")) },
-      Installment: { amount: amount(get(basic, "installment")), amount_text: text(get(basic, "installment")) },
+      Installment: {
+        amount: amount(get(basic, "installment")),
+        amount_text: text(get(basic, "installment")),
+      },
       "Grand Total": { amount: netBill, amount_text: text(get(basic, "netBill")) },
     },
     charges_detail: {
@@ -300,7 +307,7 @@ export function ccmsBillToRaw(
     bill_text: JSON.stringify(basic),
     // Keep net-metering data on the raw bill even though the summary only
     // shows the billed units; the printable copy below displays it.
-    ...(Object.keys(net).length ? { meter: { ...(rawMeter(meter)), net_metering: net } } : {}),
+    ...(Object.keys(net).length ? { meter: { ...rawMeter(meter), net_metering: net } } : {}),
   };
 
   return raw;
@@ -351,10 +358,7 @@ function detailRows(raw: RawBill): string {
     ["Due date", raw.dates?.due_date],
   ];
   return rows
-    .map(
-      ([label, value]) =>
-        `<tr><th>${escapeHtml(label)}</th><td>${escapeHtml(value)}</td></tr>`,
-    )
+    .map(([label, value]) => `<tr><th>${escapeHtml(label)}</th><td>${escapeHtml(value)}</td></tr>`)
     .join("");
 }
 
@@ -419,8 +423,8 @@ td.num, th.num { text-align: right; width: auto; }
 <p class="total">Total to pay by the due date: Rs ${money(raw.payable?.within_due_date?.amount ?? raw.charges_breakdown?.["Grand Total"]?.amount)}</p>
 <h2>Bill calculation</h2>
 <table>${(raw.rate_calculation ?? [])
-  .map((line) => `<tr><td>${escapeHtml(line)}</td></tr>`)
-  .join("")}</table>
+    .map((line) => `<tr><td>${escapeHtml(line)}</td></tr>`)
+    .join("")}</table>
 <h2>Recent bills</h2>
 <table><thead><tr><th>Month</th><th class="num">Units</th><th class="num">Bill</th><th class="num">Paid</th></tr></thead><tbody>${historyRows(raw)}</tbody></table>
 <p class="foot">Barcode caption: ${escapeHtml(raw.barcode_caption)}</p>
@@ -439,7 +443,10 @@ export async function fetchCcmsBill(options: FetchCcmsOptions): Promise<Provider
 
   checkAborted(options.signal);
   options.onStage?.("connecting");
-  let response = await pacedJson(`${BILL_URL}?reference=${encodeURIComponent(reference)}`, options.signal);
+  let response = await pacedJson(
+    `${BILL_URL}?reference=${encodeURIComponent(reference)}`,
+    options.signal,
+  );
 
   if (text(get(response, "message")).toLowerCase() !== "success") {
     throw new BillFetchError("notfound", "No bill was found for that reference number.", 404);

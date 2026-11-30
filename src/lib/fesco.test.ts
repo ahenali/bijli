@@ -181,6 +181,17 @@ describe("the calculator hand-off reproduces the real bill", () => {
     expect(Math.abs(r.total - (4011 + 331))).toBeLessThanOrEqual(2);
   });
 
+  it("carries income tax on FPA into the calculator hand-off", () => {
+    const r = raw();
+    r.charges_detail!.fpa!["itax"] = "148";
+    expect(normalizeBill(r).calculator!.incomeTax).toBe("148");
+
+    const printed = raw();
+    delete printed.charges_detail!.fpa!["itax"];
+    printed.charges_detail!.fpa!["it"] = "148";
+    expect(normalizeBill(printed).calculator!.incomeTax).toBe("148");
+  });
+
   it("is null when the bill has no itemised charges", () => {
     const r = raw();
     delete r.charges_detail;
@@ -363,14 +374,10 @@ describe("fetchBill", () => {
     expect((await kind(fetchBill("16132280949405"))).kind).toBe("upstream");
   });
 
-  it(
-    "network failure",
-    async () => {
-      vi.stubGlobal("fetch", () => Promise.reject(new TypeError("Failed to fetch")));
-      expect((await kind(fetchBill("16132280949405"))).kind).toBe("network");
-    },
-    10_000,
-  );
+  it("network failure", async () => {
+    vi.stubGlobal("fetch", () => Promise.reject(new TypeError("Failed to fetch")));
+    expect((await kind(fetchBill("16132280949405"))).kind).toBe("network");
+  }, 10_000);
 
   it("times out", async () => {
     vi.stubGlobal("fetch", pending);

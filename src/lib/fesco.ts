@@ -15,12 +15,7 @@ import {
   type BillStage,
   type ProviderBillPayload,
 } from "./bill/provider";
-import {
-  BILL_PROVIDERS,
-  isBillProvider,
-  providerLabel,
-  type BillProvider,
-} from "./bill/providers";
+import { BILL_PROVIDERS, isBillProvider, providerLabel, type BillProvider } from "./bill/providers";
 
 export { BILL_PROVIDERS, isBillProvider, lookupKindFor, providerLabel };
 export type { BillLookupKind, BillProvider };
@@ -43,7 +38,11 @@ export type RawBill = {
   division?: { name?: string | null; code?: string | null };
   category?: string;
   meter_status?: string | null;
-  tariff?: { category?: string | null; code?: string | null; sanctioned_load_kw?: number | string | null };
+  tariff?: {
+    category?: string | null;
+    code?: string | null;
+    sanctioned_load_kw?: number | string | null;
+  };
   connection_date?: string | null;
   old_reference_number?: string | null;
   ntn?: string | null;
@@ -478,7 +477,7 @@ export const PART_HELP: Record<PartKey, string> = {
   adjust:
     "Two small per-unit add-ons: the financing cost (F.C.) surcharge and the quarterly tariff adjustment (QTA). Both are set by the regulator.",
   tax: "Electricity duty, GST, the TV fee and any income tax. Calculated on top of the charges above.",
-  fpa: "Fuel price adjustment. A correction for what fuel actually cost versus what was assumed in your rate. FESCO bills it on top of the current bill, which is why it is listed separately.",
+  fpa: "Fuel price adjustment. A correction for what fuel actually cost versus what was assumed in your rate. The provider bills it on top of the current bill, which is why it is listed separately.",
 };
 
 /* ------------------------------------------------------------------------------------------------
@@ -510,6 +509,9 @@ export function toCalculator(raw: RawBill): CalcPrefill | null {
   const rate = variable > 0 ? variable / units : numOr(fallbackRate?.rate);
   if (rate <= 0) return null;
   const fixed = numOr(e["fixed_chrg"]) + numOr(e["meter_rent"]) + numOr(e["service_rent"]);
+  // CCMS names the tax on FPA "itax"; the printed PITC page uses "it". The
+  // calculator charges it as a flat rupee amount, like any other income tax.
+  const fpaIncomeTax = numOr(det?.fpa?.["itax"]) || numOr(det?.fpa?.["it"]);
   return {
     mode: "flat",
     units: r4(units),
@@ -520,7 +522,7 @@ export function toCalculator(raw: RawBill): CalcPrefill | null {
     load: r4(load),
     fixedPerKw: load > 0 ? r4(fixed / load) : r4(fixed),
     other: r4(numOr(t["tv_fee"])),
-    incomeTax: r4(numOr(t["itax"])),
+    incomeTax: r4(numOr(t["itax"]) + fpaIncomeTax),
     arrears: r4(Math.abs(arrears)),
     arrearsCredit: arrears < 0,
   };
@@ -610,7 +612,7 @@ export const ERROR_COPY: Record<BillErrorKind, { title: string; body: string; re
   },
   timeout: {
     title: "That took too long",
-    body: "FESCO's site is slow right now. Try again in a minute.",
+    body: "The provider's site is slow right now. Try again in a minute.",
     retry: true,
   },
   cancelled: { title: "Cancelled", body: "", retry: true },

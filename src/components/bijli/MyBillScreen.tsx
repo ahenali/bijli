@@ -15,11 +15,7 @@ import {
   type BillView,
   type CalcPrefill,
 } from "@/lib/fesco";
-import {
-  startPitcBillSession,
-  type BillStage,
-  type PitcBillSession,
-} from "@/lib/bill/provider";
+import { startPitcBillSession, type BillStage, type PitcBillSession } from "@/lib/bill/provider";
 import { printBill, registerAndroidBack } from "@/lib/native";
 import { BillReport } from "./BillReport";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
