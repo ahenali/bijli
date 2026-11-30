@@ -2,6 +2,7 @@
 
 Bijli is an Android app for estimating and understanding electricity bills in Pakistan. It includes a bill calculator, a reference-number bill lookup, meter tracking, appliance estimates, and calculation history.
 
+
 <p align="center">
   <img src="docs/demo.webp" alt="Bijli app demo: calculator, bill lookup, meter, devices, and history" width="240" /><br />
 </p>
