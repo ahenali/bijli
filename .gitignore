@@ -20,6 +20,9 @@ dist-ssr
 .wrangler/
 .dev.vars
 
+# Vercel CLI local project settings
+.vercel/
+
 # Capacitor / Android — the android/ project itself is committed; generated
 # web assets are recreated by `npm run cap:sync`.
 android/app/build/

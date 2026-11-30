@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/pitc/:path*", "destination": "/api/proxy/pitc/:path*" },
+    { "source": "/ccms/:path*", "destination": "/api/proxy/ccms/:path*" }
+  ]
+}
