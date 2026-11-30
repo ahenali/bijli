@@ -286,7 +286,13 @@ describe("hand-off to the calculator", () => {
     stubCcms();
     renderApp();
     await show();
-    fireEvent.click(screen.getByRole("button", { name: "Try changes in the calculator" }));
+    const hero = screen.getByTestId("bill-hero");
+    const button = screen.getByRole("button", { name: "Try changes in the calculator" });
+    expect(button.parentElement).toBe(hero.parentElement);
+    expect(hero.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeGreaterThan(
+      0,
+    );
+    fireEvent.click(button);
     expect(await screen.findByLabelText("Units used (kWh)")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Calculate" })).toHaveAttribute(
       "aria-current",

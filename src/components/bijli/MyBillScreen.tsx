@@ -463,23 +463,6 @@ export function MyBillScreen({
               Refresh
             </button>
           </div>
-          <div className="mb-4">
-            <button
-              className="btn-primary"
-              disabled={!calculator}
-              onClick={() => {
-                if (calculator) onCalculate(calculator);
-              }}
-            >
-              Try changes in the calculator
-            </button>
-            {!calculator && (
-              <p className="note mt-2">
-                This bill doesn&apos;t include enough usage and rate details to prefill the
-                calculator.
-              </p>
-            )}
-          </div>
           <div
             className={
               status === "loading"
@@ -487,7 +470,12 @@ export function MyBillScreen({
                 : "transition-opacity"
             }
           >
-            <BillReport view={view} notify={notify} />
+            <BillReport
+              view={view}
+              notify={notify}
+              onTryCalculator={calculator ? () => onCalculate(calculator) : undefined}
+              calculatorUnavailable={!calculator}
+            />
           </div>
 
           <section className="card mt-4" data-testid="official-bill">

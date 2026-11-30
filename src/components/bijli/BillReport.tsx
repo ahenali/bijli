@@ -567,11 +567,33 @@ function Account({ b, notify }: { b: BillView; notify: Notify }) {
   );
 }
 
-export function BillReport({ view, notify }: { view: BillView; notify: Notify }) {
+export function BillReport({
+  view,
+  notify,
+  onTryCalculator,
+  calculatorUnavailable,
+}: {
+  view: BillView;
+  notify: Notify;
+  onTryCalculator?: (() => void) | undefined;
+  calculatorUnavailable?: boolean | undefined;
+}) {
   return (
     <div className="space-y-4">
       <Section i={0}>
         <Hero b={view} />
+        {onTryCalculator ? (
+          <button className="btn-primary !mt-3" onClick={onTryCalculator}>
+            Try changes in the calculator
+          </button>
+        ) : (
+          calculatorUnavailable && (
+            <p className="note !mt-3 text-center">
+              This bill doesn&apos;t include enough usage and rate details to prefill the
+              calculator.
+            </p>
+          )
+        )}
       </Section>
       <Section i={1}>
         <InShort b={view} />
