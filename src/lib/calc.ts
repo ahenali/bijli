@@ -191,8 +191,12 @@ export function meterProjection(
   const a = parseFloat(last);
   const b = parseFloat(today);
   if (!Number.isFinite(a) || !Number.isFinite(b)) return { ok: false, errors, empty: true };
+  const from = Date.parse(lastDate);
+  const to = Date.parse(todayDate);
+  if (!Number.isFinite(from) || !Number.isFinite(to)) return { ok: false, errors, empty: true };
   if (b < a) errors.reading = "Today's reading is lower than the last bill. Check both numbers.";
-  const days = Math.round((Date.parse(todayDate) - Date.parse(lastDate)) / 86400000);
+  const days = Math.round((to - from) / 86400000);
+  if (!Number.isFinite(days)) return { ok: false, errors, empty: true };
   if (days < 0) errors.date = "Today is before the last bill date. Pick a later date.";
   else if (days === 0)
     errors.date = "Dates are the same day. Wait a day or pick an earlier bill date.";

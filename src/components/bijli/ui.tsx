@@ -1,5 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { clampNumberText, maxLengthFor, type NumberLimit } from "@/lib/limits";
 import type { ToastMsg } from "./types";
 
 export const rs = (n: number, d = 0) =>
@@ -106,6 +107,9 @@ export function Field({
   clean,
   enterKeyHint = "done",
   onEnter,
+  limit,
+  maxLength,
+  maxDate,
 }: {
   label: string;
   value: string;
@@ -119,8 +123,15 @@ export function Field({
   enterKeyHint?: "done" | "go" | "search" | "next";
   /** Run this when the keyboard's action key is pressed instead of just closing it. */
   onEnter?: () => void;
+  /** Numeric ceiling for this field. Also sets `maxLength` from the field's precision. */
+  limit?: NumberLimit;
+  /** Hard character cap for non-numeric fields. */
+  maxLength?: number;
+  /** Latest date a picker will accept (YYYY-MM-DD). */
+  maxDate?: string;
 }) {
   const isDate = type === "date";
+  const numericLimit = isDate ? undefined : limit;
   return (
     <div className="flex min-w-0 flex-col">
       <label
@@ -135,6 +146,8 @@ export function Field({
           autoCapitalize="off"
           spellCheck={false}
           enterKeyHint={enterKeyHint}
+          maxLength={numericLimit ? maxLengthFor(numericLimit) : maxLength}
+          max={isDate ? maxDate : undefined}
           aria-invalid={error ? true : undefined}
           value={value}
           readOnly={readOnly}
@@ -156,9 +169,13 @@ export function Field({
             else e.currentTarget.blur();
           }}
           onChange={(e) => {
-            const v = e.target.value;
-            if (clean) return onChange?.(clean(v));
-            if (isDate || v === "" || /^\d*\.?\d*$/.test(v)) onChange?.(v);
+            const v = clean ? clean(e.target.value) : e.target.value;
+            if (isDate) return onChange?.(v);
+            if (numericLimit) {
+              if (v !== "" && !/^\d*\.?\d*$/.test(v)) return;
+              return onChange?.(clampNumberText(v, numericLimit));
+            }
+            if (v === "" || /^\d*\.?\d*$/.test(v)) onChange?.(v);
           }}
         />
       </label>

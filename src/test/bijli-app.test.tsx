@@ -87,6 +87,16 @@ describe("bill screen", () => {
     expect(screen.getByLabelText("Units used (kWh)")).toHaveValue("250");
   });
 
+  it("caps fields at sensible maximums so the layout and totals stay readable", () => {
+    renderApp();
+    type("Units used (kWh)", "999999999999");
+    expect(screen.getByLabelText("Units used (kWh)")).toHaveValue("1000000");
+    type("GST (%)", "250");
+    expect(screen.getByLabelText("GST (%)")).toHaveValue("100");
+    type("Previous balance (Rs)", "999999999999");
+    expect(screen.getByLabelText("Previous balance (Rs)")).toHaveValue("100000000");
+  });
+
   it("slab mode: protected is cheaper than regular and falls back above 200", async () => {
     renderApp();
     click("Slabs", "radio");
@@ -222,7 +232,9 @@ describe("devices", () => {
     click(/Fan/);
     await screen.findByText(/383/, { selector: ".hero-total" }); // (1500*8 + 75*10) * 30 / 1000 = 382.5
     fireEvent.change(screen.getByLabelText("Fan hours per day"), { target: { value: "30" } });
-    expect(screen.getByRole("alert")).toHaveTextContent(/24 hours/);
+    expect(screen.getByLabelText("Fan hours per day")).toHaveValue("24");
+    fireEvent.change(screen.getByLabelText("Fan watts"), { target: { value: "999999" } });
+    expect(screen.getByLabelText("Fan watts")).toHaveValue("100000");
     click("Remove Fan");
     await waitFor(() => expect(screen.queryByLabelText("Fan watts")).not.toBeInTheDocument());
     click("Use in calculator");
@@ -254,5 +266,35 @@ describe("theme, persistence", () => {
     localStorage.setItem("bijli.history", "nope");
     renderApp();
     expect(screen.getByLabelText("Units used (kWh)")).toHaveValue("250");
+  });
+
+  it("re-shapes valid but malformed stored data instead of rendering it", () => {
+    localStorage.setItem(
+      "bijli.bill",
+      JSON.stringify({ units: "999999999", gst: "250", split: 999, mode: "nonsense" }),
+    );
+    localStorage.setItem(
+      "bijli.devices",
+      JSON.stringify([null, { id: "fan", name: "Fan", watts: "999999", hours: "30" }]),
+    );
+    localStorage.setItem(
+      "bijli.history",
+      JSON.stringify([null, { id: "bad", date: "not a date" }]),
+    );
+    localStorage.setItem(
+      "bijli.myBill",
+      JSON.stringify({ id: "06115410477800", provider: "fesco", view: { money: {} } }),
+    );
+    renderApp();
+    expect(screen.getByLabelText("Units used (kWh)")).toHaveValue("1000000");
+    expect(screen.getByLabelText("GST (%)")).toHaveValue("100");
+    tab("Devices");
+    expect(screen.getByLabelText("Fan watts")).toHaveValue("100000");
+    expect(screen.getByLabelText("Fan hours per day")).toHaveValue("24");
+    tab("History");
+    expect(screen.getByText(/No saved bills yet/)).toBeInTheDocument();
+    tab("My bill");
+    expect(screen.queryByTestId("bill-hero")).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Reference number")).toHaveValue("06115410477800");
   });
 });

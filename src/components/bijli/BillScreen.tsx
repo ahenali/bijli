@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Check, Minus, Plus, RotateCcw } from "lucide-react";
 import { useState, type CSSProperties } from "react";
 import { activeSlabs, slabIndex, slabPortion, type BillResult } from "@/lib/calc";
+import { BILL_LIMITS } from "@/lib/limits";
 import { LATE_FEE_PCT, SPLIT_MAX, SPLIT_MIN } from "@/lib/tariff";
 import { CountUp, Field, H2, Hero, Row, SegBar, Segmented, fmt, rs } from "./ui";
 import type { BillState } from "./types";
@@ -132,14 +133,26 @@ export function BillScreen({
               label="Import off-peak (kWh)"
               value={bill.importOff}
               onChange={set("importOff")}
+              limit={BILL_LIMITS.importOff}
             />
-            <Field label="Import peak (kWh)" value={bill.importPeak} onChange={set("importPeak")} />
+            <Field
+              label="Import peak (kWh)"
+              value={bill.importPeak}
+              onChange={set("importPeak")}
+              limit={BILL_LIMITS.importPeak}
+            />
             <Field
               label="Export off-peak (kWh)"
               value={bill.exportOff}
               onChange={set("exportOff")}
+              limit={BILL_LIMITS.exportOff}
             />
-            <Field label="Export peak (kWh)" value={bill.exportPeak} onChange={set("exportPeak")} />
+            <Field
+              label="Export peak (kWh)"
+              value={bill.exportPeak}
+              onChange={set("exportPeak")}
+              limit={BILL_LIMITS.exportPeak}
+            />
           </div>
           <div className="mt-3" data-testid="net-summary">
             <Row label="Net off-peak" value={`${fmt(result.netOff, 1)} kWh`} />
@@ -165,19 +178,39 @@ export function BillScreen({
           </AnimatePresence>
           <H2>Tariff on your bill</H2>
           <div className="grid grid-cols-2 gap-3">
-            <Field label="Off-peak rate (Rs)" value={bill.offRate} onChange={set("offRate")} />
-            <Field label="Peak rate (Rs)" value={bill.peakRate} onChange={set("peakRate")} />
+            <Field
+              label="Off-peak rate (Rs)"
+              value={bill.offRate}
+              onChange={set("offRate")}
+              limit={BILL_LIMITS.offRate}
+            />
+            <Field
+              label="Peak rate (Rs)"
+              value={bill.peakRate}
+              onChange={set("peakRate")}
+              limit={BILL_LIMITS.peakRate}
+            />
           </div>
         </>
       ) : (
         <>
           <H2>Your numbers</H2>
           <div className="grid grid-cols-2 gap-3">
-            <Field label="Units used (kWh)" value={bill.units} onChange={set("units")} />
+            <Field
+              label="Units used (kWh)"
+              value={bill.units}
+              onChange={set("units")}
+              limit={BILL_LIMITS.units}
+            />
             {slab ? (
               <Field label="Effective rate (Rs)" value={fmt(result.effectiveRate, 2)} readOnly />
             ) : (
-              <Field label="Rate per unit (Rs)" value={bill.rate} onChange={set("rate")} />
+              <Field
+                label="Rate per unit (Rs)"
+                value={bill.rate}
+                onChange={set("rate")}
+                limit={BILL_LIMITS.rate}
+              />
             )}
           </div>
           <input
@@ -200,16 +233,61 @@ export function BillScreen({
 
       <H2>Charges on your bill</H2>
       <div className="grid grid-cols-2 gap-3">
-        <Field label="FPA (Rs/unit)" value={bill.fpa} onChange={set("fpa")} />
-        <Field label="FC surcharge (Rs/unit)" value={bill.surcharge} onChange={set("surcharge")} />
-        <Field label="QTA (Rs/unit)" value={bill.qta} onChange={set("qta")} />
-        <Field label="GST (%)" value={bill.gst} onChange={set("gst")} />
-        <Field label="Electricity duty (%)" value={bill.duty} onChange={set("duty")} />
-        <Field label="Income tax (Rs)" value={bill.incomeTax} onChange={set("incomeTax")} />
-        <Field label="Sanctioned load (kW)" value={bill.load} onChange={set("load")} />
-        <Field label="Fixed charge (Rs/kW)" value={bill.fixedPerKw} onChange={set("fixedPerKw")} />
-        <Field label="TV fee / other (Rs)" value={bill.other} onChange={set("other")} />
-        <Field label="Previous balance (Rs)" value={bill.arrears} onChange={set("arrears")} />
+        <Field
+          label="FPA (Rs/unit)"
+          value={bill.fpa}
+          onChange={set("fpa")}
+          limit={BILL_LIMITS.fpa}
+        />
+        <Field
+          label="FC surcharge (Rs/unit)"
+          value={bill.surcharge}
+          onChange={set("surcharge")}
+          limit={BILL_LIMITS.surcharge}
+        />
+        <Field
+          label="QTA (Rs/unit)"
+          value={bill.qta}
+          onChange={set("qta")}
+          limit={BILL_LIMITS.qta}
+        />
+        <Field label="GST (%)" value={bill.gst} onChange={set("gst")} limit={BILL_LIMITS.gst} />
+        <Field
+          label="Electricity duty (%)"
+          value={bill.duty}
+          onChange={set("duty")}
+          limit={BILL_LIMITS.duty}
+        />
+        <Field
+          label="Income tax (Rs)"
+          value={bill.incomeTax}
+          onChange={set("incomeTax")}
+          limit={BILL_LIMITS.incomeTax}
+        />
+        <Field
+          label="Sanctioned load (kW)"
+          value={bill.load}
+          onChange={set("load")}
+          limit={BILL_LIMITS.load}
+        />
+        <Field
+          label="Fixed charge (Rs/kW)"
+          value={bill.fixedPerKw}
+          onChange={set("fixedPerKw")}
+          limit={BILL_LIMITS.fixedPerKw}
+        />
+        <Field
+          label="TV fee / other (Rs)"
+          value={bill.other}
+          onChange={set("other")}
+          limit={BILL_LIMITS.other}
+        />
+        <Field
+          label="Previous balance (Rs)"
+          value={bill.arrears}
+          onChange={set("arrears")}
+          limit={BILL_LIMITS.arrears}
+        />
       </div>
       <AnimatePresence initial={false}>
         {hasBalance && (

@@ -178,7 +178,10 @@ describe("the explained bill", () => {
     await show();
     fireEvent.click(screen.getByRole("button", { name: "View bill" }));
     expect(await screen.findByRole("dialog", { name: "Security check" })).toBeInTheDocument();
-    fireEvent.change(screen.getByLabelText("Code from image"), { target: { value: "abc123" } });
+    fireEvent.change(screen.getByLabelText("Code from image"), {
+      target: { value: " abc-123!@#456789" },
+    });
+    expect(screen.getByLabelText("Code from image")).toHaveValue("abc12345");
     fireEvent.click(screen.getByRole("button", { name: "View official bill" }));
     await waitFor(() =>
       expect(screen.getByTitle("FESCO official bill")).toHaveAttribute(

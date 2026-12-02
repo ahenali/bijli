@@ -16,6 +16,7 @@ import {
   type CalcPrefill,
 } from "@/lib/fesco";
 import { startPitcBillSession, type BillStage, type PitcBillSession } from "@/lib/bill/provider";
+import { CAPTCHA_MAX_LENGTH } from "@/lib/limits";
 import { printBill, registerAndroidBack } from "@/lib/native";
 import { BillReport } from "./BillReport";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -525,7 +526,13 @@ export function MyBillScreen({
                   id="pitc-captcha-input"
                   className="field-input"
                   value={captchaCode}
-                  onChange={(e) => setCaptchaCode(e.target.value.replace(/\s+/g, ""))}
+                  maxLength={CAPTCHA_MAX_LENGTH}
+                  onChange={(e) =>
+                    setCaptchaCode(
+                      e.target.value.replace(/[^A-Za-z0-9]/g, "").slice(0, CAPTCHA_MAX_LENGTH),
+                    )
+                  }
+                  autoComplete="off"
                   autoCapitalize="off"
                   autoCorrect="off"
                   spellCheck={false}

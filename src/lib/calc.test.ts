@@ -365,6 +365,8 @@ describe("meter projection", () => {
     expect(!r.ok && r.empty).toBe(true);
     const j = meterProjection(".", "5", "2026-01-01", "2026-01-05");
     expect(!j.ok && j.empty).toBe(true);
+    const badDate = meterProjection("100", "190", "2026-01-01", "garbage");
+    expect(!badDate.ok && badDate.empty).toBe(true);
   });
   it("projects 30 days", () => {
     const r = meterProjection("100", "190", "2026-01-01", "2026-01-10");

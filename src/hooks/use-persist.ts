@@ -10,7 +10,12 @@ const isPlainObject = (v: unknown): v is Record<string, unknown> =>
  * defaults instead of `undefined`. Nothing is written back until the stored value has been read,
  * and parsing happens outside React's render so a corrupted entry falls back to defaults.
  */
-export function usePersist<T>(key: string, initial: T) {
+export function usePersist<T>(
+  key: string,
+  initial: T,
+  /** Re-shape stored data into the model the app renders. A malformed entry falls back safely. */
+  revive?: (stored: unknown, initial: T) => T,
+) {
   const [value, setValue] = useState<T>(initial);
   const [hydrated, setHydrated] = useState(false);
 
@@ -20,11 +25,13 @@ export function usePersist<T>(key: string, initial: T) {
       if (raw !== null) {
         const stored: unknown = JSON.parse(raw);
         setValue(
-          isPlainObject(initial) && isPlainObject(stored)
-            ? ({ ...initial, ...stored } as T)
-            : Array.isArray(initial) === Array.isArray(stored)
-              ? (stored as T)
-              : initial,
+          revive
+            ? revive(stored, initial)
+            : isPlainObject(initial) && isPlainObject(stored)
+              ? ({ ...initial, ...stored } as T)
+              : Array.isArray(initial) === Array.isArray(stored)
+                ? (stored as T)
+                : initial,
         );
       }
     } catch {

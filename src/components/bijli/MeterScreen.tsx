@@ -1,4 +1,6 @@
 import { computeBill, meterProjection, withUnits, type BillInputs } from "@/lib/calc";
+import { todayISO } from "@/lib/dates";
+import { METER_LIMIT } from "@/lib/limits";
 import { CountUp, Field, Hero, Row, Title, fmt, rs } from "./ui";
 import type { MeterState } from "./types";
 
@@ -14,6 +16,7 @@ export function MeterScreen({
   onUse: (u: number) => void;
 }) {
   const set = (k: keyof MeterState) => (v: string) => setMeter((m) => ({ ...m, [k]: v }));
+  const today = todayISO();
   const r = meterProjection(meter.last, meter.today, meter.lastDate, meter.todayDate);
   const errors = !r.ok ? r.errors : {};
   const projBill = r.ok ? computeBill(withUnits(inputs, r.projected)).total : 0;
@@ -23,11 +26,17 @@ export function MeterScreen({
     <div>
       <Title>Meter reading tracker</Title>
       <div className="mt-5 grid grid-cols-2 gap-3">
-        <Field label="Reading at last bill" value={meter.last} onChange={set("last")} />
+        <Field
+          label="Reading at last bill"
+          value={meter.last}
+          onChange={set("last")}
+          limit={METER_LIMIT}
+        />
         <Field
           label="Reading today"
           value={meter.today}
           onChange={set("today")}
+          limit={METER_LIMIT}
           error={errors.reading}
         />
         <Field
@@ -35,12 +44,14 @@ export function MeterScreen({
           type="date"
           value={meter.lastDate}
           onChange={set("lastDate")}
+          maxDate={today}
         />
         <Field
           label="Today"
           type="date"
           value={meter.todayDate}
           onChange={set("todayDate")}
+          maxDate={today}
           error={errors.date}
         />
       </div>

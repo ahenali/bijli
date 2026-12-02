@@ -40,6 +40,11 @@ describe("parseAmount", () => {
     expect(parseAmount(input)).toBeNull(),
   );
 
+  it("rejects values that overflow to Infinity instead of printing them", () => {
+    expect(parseAmount("9".repeat(400))).toBeNull();
+    expect(parseAmount({ amount: Infinity, amount_text: null })).toBeNull();
+  });
+
   it("reads {amount_text} objects, and the CR suffix wins over a positive amount", () => {
     expect(parseAmount({ amount: null, amount_text: "6263/1" })).toBe(6263);
     expect(parseAmount({ amount: 39705, amount_text: "39705 CR" })).toBe(-39705);

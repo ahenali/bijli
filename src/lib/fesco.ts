@@ -175,6 +175,8 @@ export function parseAmount(v: unknown): number | null {
   const m = t.match(/^(-|\u2212)?\s*(\d+(?:\.\d+)?)/);
   if (!m) return null;
   const n = parseFloat(m[2]!);
+  // A pasted run of hundreds of digits parses to Infinity, which would render as "Rs ∞".
+  if (!Number.isFinite(n)) return null;
   const credit = Boolean(m[1]) || /\bCR\b/i.test(t);
   return credit ? -n : n;
 }

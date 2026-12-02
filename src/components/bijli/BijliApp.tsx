@@ -13,6 +13,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePersist } from "@/hooks/use-persist";
 import { computeBill, num, withUnits, type BillInputs } from "@/lib/calc";
 import { todayISO } from "@/lib/dates";
+import { BILL_LIMITS, clampNumberText } from "@/lib/limits";
+import {
+  sanitizeBill,
+  sanitizeDevices,
+  sanitizeHistory,
+  sanitizeMeter,
+  sanitizeSavedBill,
+} from "@/lib/persisted";
 import { HISTORY_MAX } from "@/lib/tariff";
 import { uid } from "@/lib/utils";
 import { hideNativeSplash, setNativeTheme, registerAndroidBack } from "@/lib/native";
@@ -82,21 +90,29 @@ export function toInputs(bill: BillState): BillInputs {
 
 export function BijliApp() {
   const [tab, setTab] = useState<Tab>("Calculate");
-  const [bill, setBill] = usePersist("bijli.bill", initialBill);
-  const [meter, setMeter] = usePersist<MeterState>("bijli.meter", {
-    last: "",
-    today: "",
-    lastDate: "",
-    todayDate: "",
-  });
-  const [devices, setDevices] = usePersist<Appliance[]>("bijli.devices", []);
-  const [history, setHistory] = usePersist<HistoryEntry[]>("bijli.history", []);
-  const [myBill, setMyBill] = usePersist<SavedBill>("bijli.myBill", {
-    id: "",
-    provider: "fesco",
-    view: null,
-    html: null,
-  });
+  const [bill, setBill] = usePersist("bijli.bill", initialBill, sanitizeBill);
+  const [meter, setMeter] = usePersist<MeterState>(
+    "bijli.meter",
+    {
+      last: "",
+      today: "",
+      lastDate: "",
+      todayDate: "",
+    },
+    sanitizeMeter,
+  );
+  const [devices, setDevices] = usePersist<Appliance[]>("bijli.devices", [], sanitizeDevices);
+  const [history, setHistory] = usePersist<HistoryEntry[]>("bijli.history", [], sanitizeHistory);
+  const [myBill, setMyBill] = usePersist<SavedBill>(
+    "bijli.myBill",
+    {
+      id: "",
+      provider: "fesco",
+      view: null,
+      html: null,
+    },
+    sanitizeSavedBill,
+  );
   const [dark, setDark] = useState(false);
   const [showSplash, setShowSplash] = useState(true);
   const [toast, setToast] = useState<ToastMsg | null>(null);
@@ -201,18 +217,22 @@ export function BijliApp() {
   );
 
   const useUnits = (u: number) => {
+    const units = clampNumberText(
+      String(Number.isFinite(u) ? Math.max(0, u) : 0),
+      BILL_LIMITS.units,
+    );
     if (bill.mode === "net") {
-      const rate = Math.round(withUnits(inputs, u).rate * 100) / 100;
-      setBill((b) => ({ ...b, mode: "flat", units: String(u), rate: String(rate) }));
-      notify(`Switched to flat rate at your net average of Rs ${fmt(rate, 2)}/unit`);
+      const rate = clampNumberText(String(withUnits(inputs, u).rate), BILL_LIMITS.rate);
+      setBill((b) => ({ ...b, mode: "flat", units, rate }));
+      notify(`Switched to flat rate at your net average of Rs ${fmt(Number(rate), 2)}/unit`);
     } else {
-      setBill((b) => ({ ...b, units: String(u) }));
+      setBill((b) => ({ ...b, units }));
     }
     go("Calculate");
   };
 
   const fromBill = (p: CalcPrefill) => {
-    setBill(() => ({ ...initialBill, ...p }));
+    setBill(() => sanitizeBill({ ...initialBill, ...p }));
     go("Calculate");
     notify("Calculator filled in from your bill");
   };
@@ -261,7 +281,7 @@ export function BijliApp() {
 
   const restore = (e: HistoryEntry) => {
     if (!e.snapshot) return;
-    setBill(() => ({ ...initialBill, ...e.snapshot }));
+    setBill(() => sanitizeBill(e.snapshot));
     go("Calculate");
     notify(
       `Restored bill from ${new Date(e.date).toLocaleDateString("en-PK", { day: "numeric", month: "short" })}`,

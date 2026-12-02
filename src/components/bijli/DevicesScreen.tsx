@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus, X } from "lucide-react";
 import { applianceKwh, computeBill, num, withUnits, type BillInputs } from "@/lib/calc";
+import { clampNumberText, DEVICE_LIMITS, maxLengthFor } from "@/lib/limits";
 import { APPLIANCE_PRESETS } from "@/lib/tariff";
 import { uid } from "@/lib/utils";
 import { CountUp, Hero, Title, fmt } from "./ui";
@@ -24,10 +25,10 @@ export function DevicesScreen({
   const kwh = rows.reduce((s, r) => s + r.kwh, 0);
   const cost = computeBill(withUnits(inputs, kwh)).total;
   const biggest = Math.max(1e-9, ...rows.map((r) => r.kwh));
-  const overDay = list.some((a) => num(a.hours) > 24);
   const upd = (id: string, k: "watts" | "hours", v: string) => {
     if (v !== "" && !/^\d*\.?\d*$/.test(v)) return;
-    setList((l) => l.map((a) => (a.id === id ? { ...a, [k]: v } : a)));
+    const next = clampNumberText(v, DEVICE_LIMITS[k]);
+    setList((l) => l.map((a) => (a.id === id ? { ...a, [k]: next } : a)));
   };
 
   return (
@@ -91,6 +92,7 @@ export function DevicesScreen({
                   <input
                     className="mini-input"
                     inputMode="decimal"
+                    maxLength={maxLengthFor(DEVICE_LIMITS.watts)}
                     aria-label={`${a.name} watts`}
                     value={a.watts}
                     onChange={(e) => upd(a.id, "watts", e.target.value)}
@@ -98,9 +100,8 @@ export function DevicesScreen({
                   <input
                     className="mini-input"
                     inputMode="decimal"
+                    maxLength={maxLengthFor(DEVICE_LIMITS.hours)}
                     aria-label={`${a.name} hours per day`}
-                    aria-invalid={num(a.hours) > 24 ? true : undefined}
-                    data-invalid={num(a.hours) > 24 ? "" : undefined}
                     value={a.hours}
                     onChange={(e) => upd(a.id, "hours", e.target.value)}
                   />
@@ -121,11 +122,7 @@ export function DevicesScreen({
               </motion.div>
             ))}
           </AnimatePresence>
-          {overDay && (
-            <p role="alert" className="note !text-foreground">
-              A day only has 24 hours, so anything above 24 is counted as 24.
-            </p>
-          )}
+          <p className="note">Hours are capped at 24 per day and watts at 100 kW.</p>
           <button className="btn-primary" onClick={() => onUse(Math.round(kwh))}>
             Use in calculator
           </button>
