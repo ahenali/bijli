@@ -76,6 +76,36 @@ async function toBase64(buffer: ArrayBuffer): Promise<string> {
   return btoa(binary);
 }
 
+const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
+const MAX_REDIRECTS = 5;
+
+/**
+ * Resolve a provider redirect back to its upstream URL.
+ *
+ * Vercel only rewrites `/pitc/*`, so a relative `Location` such as
+ * `/lescobill/general?refno=…` would resolve against the app origin and 404.
+ * The dev proxy rewrites the same header to `/pitc/...`; both forms are
+ * normalised here so the next request goes through the proxy again.
+ */
+function resolveRedirect(location: string, base: string): string {
+  const resolved = new URL(location, base);
+  const proxy = PROXIES.find(
+    (item) => resolved.pathname === item.prefix || resolved.pathname.startsWith(`${item.prefix}/`),
+  );
+  if (!proxy) return resolved.href;
+  const path = resolved.pathname.slice(proxy.prefix.length) || "/";
+  return `https://${proxy.host}${path}${resolved.search}`;
+}
+
+function withoutBodyHeaders(headers: Record<string, string>): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [key, value] of Object.entries(headers)) {
+    if (key.toLowerCase() === "content-type" || key.toLowerCase() === "content-length") continue;
+    out[key] = value;
+  }
+  return out;
+}
+
 export async function httpRequest(
   url: string,
   request: TransportRequest = {},
@@ -116,22 +146,51 @@ export async function httpRequest(
     return raceAbort(work, signal);
   }
 
-  const work = fetch(proxied(url), {
-    method,
-    headers,
-    ...(body !== undefined ? { body } : {}),
-    credentials: "include",
-    cache: "no-store",
-    ...(signal ? { signal } : {}),
-  }).then(async (response) => {
-    const result: TransportResponse = {
-      status: response.status,
-      headers: normaliseHeaders(Object.fromEntries(response.headers.entries())),
-      url: response.url,
-    };
-    if (binary) result.base64 = await toBase64(await response.arrayBuffer());
-    else result.text = await response.text();
-    return result;
-  });
+  // Follow redirects ourselves: the provider redirects to a path on its own
+  // host, but the browser resolves a relative `Location` against the proxy
+  // origin unless we map it back first.
+  const work = (async () => {
+    let currentUrl = url;
+    let currentMethod = method;
+    let currentBody = body;
+    let currentHeaders = headers;
+
+    for (let hop = 0; hop <= MAX_REDIRECTS; hop += 1) {
+      const response = await fetch(proxied(currentUrl), {
+        method: currentMethod,
+        headers: currentHeaders,
+        ...(currentBody !== undefined ? { body: currentBody } : {}),
+        credentials: "include",
+        cache: "no-store",
+        redirect: "manual",
+        ...(signal ? { signal } : {}),
+      });
+
+      const isRedirect = REDIRECT_STATUSES.has(response.status);
+      const location = isRedirect ? (response.headers.get?.("location") ?? null) : null;
+      if (!location) {
+        const result: TransportResponse = {
+          status: response.status,
+          headers: normaliseHeaders(Object.fromEntries(response.headers.entries())),
+          url: response.url || proxied(currentUrl),
+        };
+        if (binary) result.base64 = await toBase64(await response.arrayBuffer());
+        else result.text = await response.text();
+        return result;
+      }
+
+      currentUrl = resolveRedirect(location, currentUrl);
+      if (
+        response.status === 303 ||
+        ((response.status === 301 || response.status === 302) && currentMethod === "POST")
+      ) {
+        currentMethod = "GET";
+        currentBody = undefined;
+        currentHeaders = withoutBodyHeaders(currentHeaders);
+      }
+    }
+
+    throw new Error("Too many redirects");
+  })();
   return raceAbort(work, signal);
 }
