@@ -5,11 +5,12 @@ type FakeInit = { method?: string; body?: string; headers?: Record<string, strin
 
 const fakeResponse = (
   body: string,
-  { status = 200, headers = {} as Record<string, string>, url = "" } = {},
+  { status = 200, headers = {} as Record<string, string>, url = "", redirected = false } = {},
 ) =>
   ({
     status,
     url,
+    redirected,
     headers: {
       get: (name: string) => headers[name.toLowerCase()] ?? null,
       entries: () => Object.entries(headers)[Symbol.iterator](),
@@ -26,13 +27,16 @@ const stubFetch = (responses: Response[]) => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("bill transport redirects", () => {
-  it("maps a provider-relative redirect back through the proxy and follows it as a GET", async () => {
+  it("replays a provider-relative redirect through the proxy as a GET", async () => {
     const f = stubFetch([
       fakeResponse("", {
-        status: 302,
-        headers: { location: "/lescobill/general?refno=06115410477800" },
+        status: 404,
+        url: "https://bijli-bijli.vercel.app/lescobill/general?refno=06115410477800",
+        redirected: true,
       }),
-      fakeResponse('<div class="a4-container">OFFICIAL</div>', { url: "/pitc/lescobill/general" }),
+      fakeResponse('<div class="a4-container">OFFICIAL</div>', {
+        url: "https://bijli-bijli.vercel.app/pitc/lescobill/general?refno=06115410477800",
+      }),
     ]);
 
     const result = await httpRequest("https://bill.pitc.com.pk/lescobill", {
@@ -52,40 +56,32 @@ describe("bill transport redirects", () => {
     expect(second[1].headers?.["Content-Type"]).toBeUndefined();
   });
 
-  it("follows a dev-proxy redirect that is already prefixed with /pitc", async () => {
+  it("leaves a redirect that already stays inside the proxy alone", async () => {
     const f = stubFetch([
-      fakeResponse("", {
-        status: 302,
-        headers: { location: "/pitc/lescobill/general?refno=06115410477800" },
+      fakeResponse("bill", {
+        url: "https://bijli-bijli.vercel.app/pitc/lescobill/general?refno=06115410477800",
+        redirected: true,
       }),
-      fakeResponse("bill"),
     ]);
 
     const result = await httpRequest("https://bill.pitc.com.pk/lescobill", { method: "POST" });
 
     expect(result.status).toBe(200);
-    const second = f.mock.calls[1] as unknown as [string];
-    expect(String(second[0])).toBe("/pitc/lescobill/general?refno=06115410477800");
+    expect(f).toHaveBeenCalledTimes(1);
   });
 
-  it("keeps the POST body on a 307 redirect", async () => {
+  it("does not rewrite redirects for hosts that are not proxied", async () => {
     const f = stubFetch([
-      fakeResponse("", {
-        status: 307,
-        headers: { location: "https://bill.pitc.com.pk/lescobill/next" },
+      fakeResponse("json", {
+        url: "https://example.com/elsewhere",
+        redirected: true,
       }),
-      fakeResponse("ok"),
     ]);
 
-    await httpRequest("https://bill.pitc.com.pk/lescobill", {
-      method: "POST",
-      headers: { "Content-Type": "text/plain" },
-      body: "payload",
-    });
+    const result = await httpRequest("https://example.com/api");
 
-    const second = f.mock.calls[1] as unknown as [string, FakeInit];
-    expect(second[1].method).toBe("POST");
-    expect(second[1].body).toBe("payload");
-    expect(second[1].headers?.["Content-Type"]).toBe("text/plain");
+    expect(result.status).toBe(200);
+    expect(result.text).toBe("json");
+    expect(f).toHaveBeenCalledTimes(1);
   });
 });
