@@ -51,8 +51,8 @@ export const DEVICE_LIMITS = {
   hours: { max: 24, decimals: 2 },
 } as const satisfies Record<"watts" | "hours", NumberLimit>;
 
-/** PITC's security codes are short; anything longer is a paste accident, not a code. */
-export const CAPTCHA_MAX_LENGTH = 8;
+/** PITC's CAPTCHA input accepts six characters; anything longer is a paste accident. */
+export const CAPTCHA_MAX_LENGTH = 6;
 
 export function maxLengthFor(limit: NumberLimit): number {
   const wholeDigits = String(Math.floor(limit.max)).length;

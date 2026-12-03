@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { BijliApp } from "@/components/bijli/BijliApp";
+import { BillFetchError } from "@/lib/bill/provider";
 import { normalizeBill, type RawBill } from "@/lib/fesco";
 
 const REFERENCE = "16132280949405";
@@ -181,7 +182,7 @@ describe("the explained bill", () => {
     fireEvent.change(screen.getByLabelText("Code from image"), {
       target: { value: " abc-123!@#456789" },
     });
-    expect(screen.getByLabelText("Code from image")).toHaveValue("abc12345");
+    expect(screen.getByLabelText("Code from image")).toHaveValue("abc123");
     fireEvent.click(screen.getByRole("button", { name: "View official bill" }));
     await waitFor(() =>
       expect(screen.getByTitle("FESCO official bill")).toHaveAttribute(
@@ -189,6 +190,28 @@ describe("the explained bill", () => {
         expect.stringContaining("OFFICIAL"),
       ),
     );
+  });
+
+  it("treats a rejected CAPTCHA as a code mismatch, not a provider outage", async () => {
+    const refresh = vi.fn(async () => "data:image/png;base64,def");
+    startPitcBillSessionMock.mockResolvedValue({
+      captchaDataUrl: "data:image/png;base64,abc",
+      refresh,
+      submit: vi.fn(async () => {
+        throw new BillFetchError("blocked", "Invalid CAPTCHA code.", 422);
+      }),
+    });
+    renderApp();
+    await show();
+    fireEvent.click(screen.getByRole("button", { name: "View bill" }));
+    await screen.findByRole("dialog", { name: "Security check" });
+    fireEvent.change(screen.getByLabelText("Code from image"), {
+      target: { value: "ABC123" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "View official bill" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("That code didn't match");
+    expect(screen.queryByText(/website is down or slow/i)).not.toBeInTheDocument();
+    expect(refresh).toHaveBeenCalled();
   });
 
   it("keeps name and address hidden until Account details is opened", async () => {

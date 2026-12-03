@@ -585,6 +585,17 @@ export class BillError extends Error {
   }
 }
 
+/**
+ * Provider errors and UI errors are separate classes so the low-level fetchers
+ * can be used without React. Both carry the same `kind`, so map one to the other
+ * before showing copy — otherwise a rejected CAPTCHA looks like an outage.
+ */
+export function asBillError(error: unknown): BillError {
+  if (error instanceof BillError) return error;
+  if (error instanceof BillFetchError) return new BillError(error.kind, error.message);
+  return new BillError("upstream", error instanceof Error ? error.message : String(error));
+}
+
 /** Plain-English message for each failure; the raw server message is never shown to people. */
 export const ERROR_COPY: Record<BillErrorKind, { title: string; body: string; retry: boolean }> = {
   invalid: {

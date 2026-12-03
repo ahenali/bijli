@@ -5,6 +5,7 @@ import {
   BILL_PROVIDERS,
   BillError,
   ERROR_COPY,
+  asBillError,
   fetchBillWithDocument,
   isBillProvider,
   isValidBillNumber,
@@ -150,7 +151,7 @@ export function MyBillScreen({
       setSaved({ id: number, provider: company, view: nextView, html: nextHtml });
       setStatus("idle");
     } catch (e) {
-      const err = e instanceof BillError ? e : new BillError("upstream", String(e));
+      const err = asBillError(e);
       if (err.kind === "cancelled") return setStatus("idle");
       if (view) {
         setStatus("idle");
@@ -250,7 +251,7 @@ export function MyBillScreen({
       captchaSession.current = session;
       setCaptchaImg(session.captchaDataUrl);
     } catch (e) {
-      const err = e instanceof BillError ? e : new BillError("upstream", String(e));
+      const err = asBillError(e);
       setCaptchaError(ERROR_COPY[err.kind]?.body || err.message);
     } finally {
       setCaptchaBusy(false);
@@ -267,7 +268,7 @@ export function MyBillScreen({
       setCaptchaImg(img);
       setCaptchaCode("");
     } catch (e) {
-      const err = e instanceof BillError ? e : new BillError("upstream", String(e));
+      const err = asBillError(e);
       setCaptchaError(ERROR_COPY[err.kind]?.body || err.message);
     } finally {
       setCaptchaBusy(false);
@@ -289,7 +290,7 @@ export function MyBillScreen({
       setShowBillHtml(true);
       setCaptchaCode("");
     } catch (e) {
-      const err = e instanceof BillError ? e : new BillError("upstream", String(e));
+      const err = asBillError(e);
       if (err.kind === "blocked") {
         setCaptchaError("That code didn't match. Try the new image.");
         try {
